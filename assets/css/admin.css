@@ -1,0 +1,57 @@
+.frc-box { margin: -6px -12px -12px; }
+
+.frc-tabs { display: flex; flex-wrap: wrap; gap: 4px; padding: 10px 12px 0; border-bottom: 1px solid #dcdcde; background: #f6f7f7; }
+
+.frc-tab { border: 1px solid transparent; border-bottom: 0; background: none; padding: 10px 14px; margin-bottom: -1px; font-weight: 600; color: #3c434a; cursor: pointer; border-radius: 4px 4px 0 0; }
+
+.frc-tab[aria-selected="true"] { background: #fff; border-color: #dcdcde; color: #1d2327; }
+
+.frc-tab:focus-visible { outline: 2px solid #2271b1; outline-offset: -2px; }
+
+.frc-panel { padding: 16px 12px; }
+
+.frc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px 20px; }
+
+.frc-field { display: flex; flex-direction: column; gap: 6px; }
+
+.frc-field[hidden] { display: none; }
+
+.frc-field--wide { grid-column: 1 / -1; }
+
+.frc-field label { font-weight: 600; }
+
+.frc-field select, .frc-field input, .frc-field textarea { width: 100%; max-width: 100%; }
+
+.frc-field .description { margin: 0; }
+
+.frc-gallery { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
+
+.frc-gallery img { width: 72px; height: 72px; object-fit: cover; border-radius: 4px; display: block; }
+
+.frc-log { margin: 0; padding-left: 18px; }
+
+.frc-log li { margin-bottom: 8px; }
+
+.frc-log span { color: #646970; font-size: 12px; }
+
+.frc-inq-table th { width: 180px; }
+
+.frc-pill { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; background: #f0f0f1; color: #1d2327; }
+
+.frc-pill--available { background: #dcefe5; color: #124a38; }
+
+.frc-pill--occupied { background: #e6e8eb; color: #333c45; }
+
+.frc-pill--soon { background: #fbe9cf; color: #6e3b05; }
+
+.frc-pill--reserved { background: #e0e7f7; color: #1f3a75; }
+
+.frc-pill--maintenance { background: #eceae5; color: #45423b; }
+
+.frc-pill--inq-new { background: #e0e7f7; color: #1f3a75; }
+
+.frc-pill--inq-contacted { background: #fbe9cf; color: #6e3b05; }
+
+.frc-pill--inq-approved { background: #dcefe5; color: #124a38; }
+
+.frc-pill--inq-rejected { background: #f7e0dd; color: #7a1e12; }

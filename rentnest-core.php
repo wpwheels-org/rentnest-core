@@ -1,0 +1,37 @@
+<?php
+/**
+ * Plugin Name:       RentNest Core
+ * Description:       Flat post type, availability fields, booking inquiries and dynamic blocks for the RentNest block theme.
+ * Version:           1.0.0
+ * Requires at least: 6.6
+ * Requires PHP:      7.4
+ * Author:            [Your Name]
+ * License:           GPL-2.0-or-later
+ * Text Domain:       rentnest-core
+ *
+ * @package RentNestCore
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+define( 'RENTNEST_CORE_VERSION', '1.0.0' );
+define( 'RENTNEST_CORE_FILE', __FILE__ );
+define( 'RENTNEST_CORE_DIR', plugin_dir_path( __FILE__ ) );
+define( 'RENTNEST_CORE_URL', plugin_dir_url( __FILE__ ) );
+
+require_once RENTNEST_CORE_DIR . 'includes/fields.php';
+require_once RENTNEST_CORE_DIR . 'includes/status.php';
+require_once RENTNEST_CORE_DIR . 'includes/post-type.php';
+require_once RENTNEST_CORE_DIR . 'includes/metabox.php';
+require_once RENTNEST_CORE_DIR . 'includes/inquiries.php';
+require_once RENTNEST_CORE_DIR . 'includes/blocks.php';
+
+register_activation_hook(
+	__FILE__,
+	static function () {
+		rentnest_core_register_post_types();
+		flush_rewrite_rules();
+	}
+);
+
+register_deactivation_hook( __FILE__, 'flush_rewrite_rules' );

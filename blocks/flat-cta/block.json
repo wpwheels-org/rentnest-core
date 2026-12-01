@@ -1,0 +1,36 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "flatrent/flat-cta",
+	"title": "Flat booking button",
+	"category": "flatrent",
+	"icon": "button",
+	"description": "Book now / Inquire now / disabled button driven by the flat's status.",
+	"textdomain": "rentnest-core",
+	"usesContext": [
+		"postId",
+		"postType"
+	],
+	"attributes": {
+		"showDetails": {
+			"type": "boolean",
+			"default": true
+		},
+		"detailsLabel": {
+			"type": "string",
+			"default": "View flat"
+		},
+		"showHint": {
+			"type": "boolean",
+			"default": false
+		}
+	},
+	"supports": {
+		"html": false,
+		"spacing": {
+			"margin": true
+		}
+	},
+	"editorScript": "rentnest-core-blocks-editor",
+	"render": "file:./render.php"
+}

@@ -1,0 +1,17 @@
+parameters:
+	level: 5
+	treatPhpDocTypesAsCertain: false
+	phpVersion:
+		min: 70400
+		max: 80400
+	bootstrapFiles:
+		- vendor/php-stubs/wordpress-stubs/wordpress-stubs.php
+		- tests/phpstan-bootstrap.php
+	paths:
+		- flatrent-core.php
+		- includes/
+		- blocks/
+	excludePaths:
+		analyse:
+			- tests/
+			- vendor/

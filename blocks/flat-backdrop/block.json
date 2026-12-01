@@ -1,0 +1,25 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "flatrent/flat-backdrop",
+	"title": "Flat slide backdrop",
+	"category": "flatrent",
+	"icon": "format-image",
+	"description": "Full-screen parallax background (featured image) with the outlined floor number.",
+	"textdomain": "rentnest-core",
+	"usesContext": [
+		"postId",
+		"postType"
+	],
+	"attributes": {
+		"showNumber": {
+			"type": "boolean",
+			"default": true
+		}
+	},
+	"supports": {
+		"html": false
+	},
+	"editorScript": "rentnest-core-blocks-editor",
+	"render": "file:./render.php"
+}

@@ -1,0 +1,36 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "flatrent/flat-gallery",
+	"title": "Flat gallery",
+	"category": "flatrent",
+	"icon": "format-gallery",
+	"description": "Featured image plus the flat's gallery photos.",
+	"textdomain": "rentnest-core",
+	"usesContext": [
+		"postId",
+		"postType"
+	],
+	"attributes": {
+		"includeFeatured": {
+			"type": "boolean",
+			"default": true
+		},
+		"max": {
+			"type": "number",
+			"default": 5
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"spacing": {
+			"margin": true
+		}
+	},
+	"editorScript": "rentnest-core-blocks-editor",
+	"render": "file:./render.php"
+}

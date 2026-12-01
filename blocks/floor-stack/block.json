@@ -1,0 +1,32 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "flatrent/floor-stack",
+	"title": "House floor stack",
+	"category": "flatrent",
+	"icon": "building",
+	"description": "The house drawn floor by floor (3F to 1F) with live status.",
+	"textdomain": "rentnest-core",
+	"usesContext": [
+		"postId",
+		"postType"
+	],
+	"attributes": {
+		"linkTo": {
+			"type": "string",
+			"enum": [
+				"anchor",
+				"permalink"
+			],
+			"default": "anchor"
+		}
+	},
+	"supports": {
+		"html": false,
+		"spacing": {
+			"margin": true
+		}
+	},
+	"editorScript": "rentnest-core-blocks-editor",
+	"render": "file:./render.php"
+}

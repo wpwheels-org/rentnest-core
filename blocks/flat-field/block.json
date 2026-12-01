@@ -1,0 +1,49 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "flatrent/flat-field",
+	"title": "Flat field",
+	"category": "flatrent",
+	"icon": "editor-paragraph",
+	"description": "Show one flat field (floor, intro, rent, facilities…).",
+	"textdomain": "rentnest-core",
+	"usesContext": [
+		"postId",
+		"postType"
+	],
+	"attributes": {
+		"field": {
+			"type": "string",
+			"default": "floor"
+		},
+		"format": {
+			"type": "string",
+			"enum": [
+				"text",
+				"heading",
+				"paragraph",
+				"list",
+				"chips"
+			],
+			"default": "text"
+		},
+		"prefix": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"html": false,
+		"spacing": {
+			"margin": true
+		},
+		"typography": {
+			"fontSize": true
+		},
+		"color": {
+			"text": true
+		}
+	},
+	"editorScript": "rentnest-core-blocks-editor",
+	"render": "file:./render.php"
+}

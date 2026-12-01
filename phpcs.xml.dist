@@ -1,0 +1,132 @@
+<?xml version="1.0"?>
+<ruleset
+	name="WPCS for RentNest Core"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/PHPCSStandards/PHP_CodeSniffer/master/phpcs.xsd"
+>
+	<description>Sniffs for the RentNest Core plugin</description>
+
+	<!-- What to scan -->
+	<file>.</file>
+
+	<!-- Exclude paths -->
+	<exclude-pattern>**/build/**</exclude-pattern>
+	<exclude-pattern>**/node_modules/**</exclude-pattern>
+	<exclude-pattern>**/vendor/**</exclude-pattern>
+	<exclude-pattern>**/vendor-prefixed/**</exclude-pattern>
+	<exclude-pattern>**/tests/**</exclude-pattern>
+
+	<!-- CLI args -->
+	<arg value="sp" />
+	<arg name="basepath" value="./" />
+	<arg name="colors" />
+	<arg name="extensions" value="php" />
+	<arg name="cache" value=".phpcs-cache.json" />
+	<arg name="parallel" value="20" />
+	<arg name="severity" value="1" />
+
+	<!-- PHP version compatibility: matches platform.php in composer.json -->
+	<config name="testVersion" value="7.4-" />
+
+	<!-- WordPress version compatibility: correct WPCS config key -->
+	<config name="minimum_supported_wp_version" value="6.6" />
+
+	<!--
+		WordPress VIP Go standards
+		@see: https://docs.wpvip.com/technical-references/vip-code-analysis-bot/phpcs-report/
+	-->
+	<rule ref="WordPress-VIP-Go">
+		<exclude name="WordPressVIPMinimum.JS" />
+		<exclude name="WordPressVIPMinimum.Functions.RestrictedFunctions.flush_rewrite_rules_flush_rewrite_rules" />
+		<exclude name="WordPressVIPMinimum.Functions.RestrictedFunctions.get_posts_get_posts" />
+		<exclude name="WordPressVIPMinimum.Functions.RestrictedFunctions.wp_mail_wp_mail" />
+		<exclude name="WordPressVIPMinimum.Performance.NoPaging.posts_per_page_posts_per_page" />
+	</rule>
+
+	<!--
+		PHPCompatibility + PHPCompatibilityWP
+		@see: https://github.com/PHPCompatibility/PHPCompatibilityWP
+	-->
+	<rule ref="PHPCompatibilityWP" />
+
+	<!--
+		Core WordPress Coding Standards
+		@see: https://github.com/WordPress/WordPress-Coding-Standards
+	-->
+	<rule ref="WordPress-Extra">
+		<exclude name="Generic.Commenting.DocComment.MissingShort" />
+		<exclude name="Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed" />
+		<exclude name="Universal.Arrays.DisallowShortArraySyntax" />
+		<exclude name="Universal.Operators.DisallowShortTernary" />
+		<exclude name="WordPress.Files.FileName" />
+		<!-- Deprecated in PHPCS v4 -->
+		<exclude name="Generic.Functions.CallTimePassByReference" />
+	</rule>
+	<rule ref="WordPress-Docs">
+		<exclude-pattern>**/tests/**</exclude-pattern>
+	</rule>
+
+	<!-- Enforce short array syntax [] over array() -->
+	<rule ref="Generic.Arrays.DisallowLongArraySyntax" />
+
+	<!--
+		Test-specific exclusions
+	-->
+	<rule ref="Generic.Files.OneObjectStructurePerFile.MultipleFound">
+		<exclude-pattern>**/tests/**</exclude-pattern>
+	</rule>
+	<rule ref="Generic.PHP.NoSilencedErrors">
+		<exclude-pattern>**/tests/**</exclude-pattern>
+	</rule>
+	<rule ref="WordPress.PHP.DiscouragedPHPFunctions">
+		<exclude-pattern>**/tests/**</exclude-pattern>
+	</rule>
+	<rule ref="WordPress.PHP.NoSilencedErrors">
+		<exclude-pattern>**/tests/**</exclude-pattern>
+	</rule>
+	<rule ref="WordPress.WP.EnqueuedResources.NonEnqueuedScript">
+		<exclude-pattern>**/tests/**</exclude-pattern>
+	</rule>
+	<rule ref="WordPressVIPMinimum.Functions.RestrictedFunctions">
+		<exclude-pattern>**/tests/**</exclude-pattern>
+	</rule>
+	<rule ref="WordPressVIPMinimum.Files.IncludingFile.UsingVariable">
+		<exclude-pattern>**/tests/**</exclude-pattern>
+	</rule>
+	<rule ref="WordPress.Files.FileName.NotHyphenatedLowercase">
+		<exclude-pattern>**/tests/**</exclude-pattern>
+	</rule>
+	<rule ref="WordPress.Files.FileName.InvalidClassFileName">
+		<exclude-pattern>**/tests/**</exclude-pattern>
+	</rule>
+
+	<!--
+		Plugin-specific customizations
+	-->
+
+	<!-- Enforce plugin prefix on all globals -->
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<exclude-pattern>**/tests/**</exclude-pattern>
+		<properties>
+			<property name="prefixes" type="array">
+				<element value="RentNestCore" />
+				<element value="RENTNEST_CORE" />
+				<element value="rentnest_core_" />
+				<element value="frc_" />
+			</property>
+		</properties>
+	</rule>
+
+	<!-- Enforce text domain -->
+	<rule ref="WordPress.Security.NonceVerification.Recommended">
+		<exclude-pattern>blocks/inquiry-form/render.php</exclude-pattern>
+	</rule>
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="rentnest-core" />
+			</property>
+		</properties>
+	</rule>
+
+</ruleset>
