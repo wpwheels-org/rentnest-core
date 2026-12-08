@@ -16,14 +16,13 @@ $rentnest_core_image = $rentnest_core_id ? get_the_post_thumbnail_url( $rentnest
 /* translators: %s: floor number, e.g. 1F */
 $rentnest_core_label = sprintf( __( 'Flat %s', 'rentnest-core' ), $rentnest_core_floor . 'F' );
 
+// The id is the target of the #floor-N links in the header menu, hero button and floor stack.
 $rentnest_core_attrs = [
+	'id'                  => 'floor-' . $rentnest_core_floor,
 	'class'               => 'fr-backdrop',
 	'data-fr-slide-label' => $rentnest_core_label,
 	'data-fr-slide-name'  => $rentnest_core_id ? get_the_title( $rentnest_core_id ) : '',
 ];
-if ( ! empty( $attributes['linkTo'] ) ) {
-	$rentnest_core_attrs['id'] = 'floor-' . $rentnest_core_floor;
-}
 
 echo '<div ' . get_block_wrapper_attributes( $rentnest_core_attrs ) . '>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 echo '<div class="fr-backdrop__media">';
