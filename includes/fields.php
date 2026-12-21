@@ -9,6 +9,21 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
+ * Whether a string is a real calendar date in Y-m-d form.
+ *
+ * The format check alone would accept dates such as 2027-99-99.
+ *
+ * @param string $value Date string.
+ * @return bool
+ */
+function rentnest_core_is_date( $value ) {
+	if ( ! is_string( $value ) || ! preg_match( '/^(\d{4})-(\d{2})-(\d{2})$/', $value, $parts ) ) {
+		return false;
+	}
+	return checkdate( (int) $parts[2], (int) $parts[3], (int) $parts[1] );
+}
+
+/**
  * Meta box sections.
  *
  * @return array<string,string>
@@ -332,7 +347,7 @@ function rentnest_core_fields() {
 	 *
 	 * @param array $fields Field definitions.
 	 */
-	$fields = apply_filters( 'frc_fields', $fields );
+	$fields = apply_filters( 'rentnest_core_fields', $fields );
 	return $fields;
 }
 
@@ -374,7 +389,7 @@ function rentnest_core_sanitize_field( $value, array $field ) {
 			return max( 0, round( (float) $value, 2 ) );
 		case 'date':
 			$value = sanitize_text_field( (string) $value );
-			return preg_match( '/^\d{4}-\d{2}-\d{2}$/', $value ) ? $value : '';
+			return rentnest_core_is_date( $value ) ? $value : '';
 		case 'select':
 			$value = sanitize_text_field( (string) $value );
 			$keys  = array_map( 'strval', array_keys( $field['options'] ) );

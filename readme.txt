@@ -1,7 +1,12 @@
 === RentNest Core ===
+Contributors: wpwheels
+Tags: rental, property, flats, booking, block
 Requires at least: 6.6
+Tested up to: 7.2
 Requires PHP: 7.4
+Stable tag: 1.0.0
 License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 Flats, availability and inquiries for the RentNest theme. Kept in a plugin so your
 flats and inquiries survive a theme change.
@@ -19,7 +24,7 @@ Rules: house_rules (one per line), max_occupants
 Media: gallery (attachment IDs)
 All fields are defined once in includes/fields.php, registered with show_in_rest
 (usable by the REST API and block bindings), and editable in the "Flat details" meta box.
-Add or change fields with the frc_fields filter.
+Add or change fields with the rentnest_core_fields filter.
 
 == Statuses ==
 available → "Available now", Book now
@@ -34,7 +39,18 @@ Every status change is logged (Availability history box).
   on submit, so stale pages or forced requests are rejected with a "conflict" message.
 - Submitting never creates a tenancy or changes a flat's status. The owner reviews each
   inquiry (New / Contacted / Approved / Rejected / Closed + notes).
-- The owner is emailed (site admin email; change with the frc_owner_email filter).
+- The owner is emailed (site admin email; change with the rentnest_core_owner_email filter).
+- Spam: a hidden honeypot field, and each visitor (by a hash of their IP) may send 3 requests
+  per 10 minutes; more get a "please wait" message. Change with the rentnest_core_inquiry_limit
+  filter, which returns [ max, seconds ].
+- Only Editors and Administrators (edit_others_posts) can see Flats → Inquiries.
+
+== Privacy and uninstall ==
+- Tools → Export / Erase Personal Data finds inquiries by the applicant's email address.
+  Erasing deletes those inquiries.
+- Settings → Privacy → Policy guide has suggested text for your privacy policy.
+- Deleting the plugin removes all inquiries and the plugin's settings. Flats, floors and
+  photos are kept as site content.
 
 == Blocks (category "Flats") ==
 flat-status, flat-cta, flat-facts, flat-field, flat-backdrop, floor-stack, flat-gallery, inquiry-form
@@ -49,7 +65,7 @@ floor in the Floors panel of the flat editor; a flat sits on one floor (the last
 wins) and gets the default floor if none is ticked. Deleting a floor moves its flats to the
 default floor. The floor's number is mirrored into the flat's fr_floor meta for ordering,
 #floor-N anchors and the blocks; it is not edited in the Flat details box.
-Developers: rentnest_core_floors(), rentnest_core_set_flat_floor(), filter frc_floors.
+Developers: rentnest_core_floors(), rentnest_core_set_flat_floor(), filter rentnest_core_floors.
 
 == Demo content ==
 wp rentnest-core demo            One flat per floor (all fields, photos, gallery), six blog posts,

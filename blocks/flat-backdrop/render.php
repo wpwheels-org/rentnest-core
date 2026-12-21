@@ -40,7 +40,7 @@ if ( $rentnest_core_image ) {
 		]
 	);
 } else {
-	$rentnest_core_fallback = apply_filters( 'frc_backdrop_fallback', '', $rentnest_core_floor );
+	$rentnest_core_fallback = apply_filters( 'rentnest_core_backdrop_fallback', '', $rentnest_core_floor );
 	if ( $rentnest_core_fallback ) {
 		printf(
 			'<img class="fr-backdrop__img" src="%s" alt="" loading="lazy" decoding="async">',

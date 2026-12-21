@@ -5,8 +5,10 @@
  * Version:           1.0.0
  * Requires at least: 6.6
  * Requires PHP:      7.4
- * Author:            [Your Name]
+ * Author:            wpwheels
+ * Author URI:        https://wpwheels.com/
  * License:           GPL-2.0-or-later
+ * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       rentnest-core
  *
  * @package RentNestCore
@@ -25,6 +27,7 @@ require_once RENTNEST_CORE_DIR . 'includes/status.php';
 require_once RENTNEST_CORE_DIR . 'includes/post-type.php';
 require_once RENTNEST_CORE_DIR . 'includes/metabox.php';
 require_once RENTNEST_CORE_DIR . 'includes/inquiries.php';
+require_once RENTNEST_CORE_DIR . 'includes/privacy.php';
 require_once RENTNEST_CORE_DIR . 'includes/blocks.php';
 require_once RENTNEST_CORE_DIR . 'includes/demo.php';
 

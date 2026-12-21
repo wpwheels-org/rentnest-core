@@ -118,17 +118,7 @@ function rentnest_core_flat_view( $post_id ) {
 	 * @param array $view    View data.
 	 * @param int   $post_id Flat ID.
 	 */
-	return apply_filters( 'frc_flat_view', $view, $post_id );
-}
-
-/**
- * Backward-compatible wrapper used by the RentNest theme.
- *
- * @param int $post_id Flat ID.
- * @return array<string,mixed>
- */
-function frc_flat_view( $post_id ) {
-	return rentnest_core_flat_view( $post_id );
+	return apply_filters( 'rentnest_core_flat_view', $view, $post_id );
 }
 
 /**

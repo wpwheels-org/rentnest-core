@@ -27,6 +27,7 @@ $rentnest_core_notices = [
 	'conflict' => __( 'This flat’s availability changed before your request was sent, so it was not submitted. The details below are up to date.', 'rentnest-core' ),
 	'invalid'  => __( 'Please check the highlighted fields and try again.', 'rentnest-core' ),
 	'expired'  => __( 'Your session expired. Please submit the form again.', 'rentnest-core' ),
+	'busy'     => __( 'You have sent several requests in a short time. Please wait a few minutes and try again, or call the owner.', 'rentnest-core' ),
 	'error'    => __( 'Something went wrong while sending. Please try again or call the owner.', 'rentnest-core' ),
 ];
 

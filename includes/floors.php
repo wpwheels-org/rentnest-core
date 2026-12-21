@@ -161,7 +161,7 @@ function rentnest_core_floors() {
 	 *
 	 * @param array<int,string> $floors Floor number => name.
 	 */
-	$floors = (array) apply_filters( 'frc_floors', $floors );
+	$floors = (array) apply_filters( 'rentnest_core_floors', $floors );
 	ksort( $floors, SORT_NUMERIC );
 	return $floors;
 }

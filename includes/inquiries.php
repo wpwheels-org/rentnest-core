@@ -15,8 +15,6 @@ defined( 'ABSPATH' ) || exit;
 add_action( 'init', 'rentnest_core_register_inquiry_type' );
 add_action( 'admin_post_nopriv_rentnest_core_inquiry', 'rentnest_core_handle_inquiry' );
 add_action( 'admin_post_rentnest_core_inquiry', 'rentnest_core_handle_inquiry' );
-add_action( 'admin_post_nopriv_frc_inquiry', 'rentnest_core_handle_inquiry' );
-add_action( 'admin_post_frc_inquiry', 'rentnest_core_handle_inquiry' );
 add_action( 'add_meta_boxes_flat_inquiry', 'rentnest_core_inquiry_meta_boxes' );
 add_action( 'save_post_flat_inquiry', 'rentnest_core_save_inquiry_admin', 10, 2 );
 
@@ -57,7 +55,12 @@ function rentnest_core_register_inquiry_type() {
 			'show_in_rest'    => false,
 			'supports'        => [ 'title' ],
 			'capability_type' => 'post',
-			'capabilities'    => [ 'create_posts' => 'do_not_allow' ],
+			// Inquiries hold applicants' contact details: only users who can edit
+			// other people's posts (Editors, Administrators) can list or open them.
+			'capabilities'    => [
+				'create_posts' => 'do_not_allow',
+				'edit_posts'   => 'edit_others_posts',
+			],
 			'map_meta_cap'    => true,
 		]
 	);
@@ -84,6 +87,11 @@ function rentnest_core_handle_inquiry() {
 
 	if ( ! empty( $_POST['website'] ) ) {
 		$redirect( 'sent' );
+	}
+
+	$throttle = rentnest_core_inquiry_throttle_key();
+	if ( rentnest_core_inquiry_is_throttled( $throttle ) ) {
+		$redirect( 'busy' );
 	}
 
 	$flat = get_post( $flat_id );
@@ -116,7 +124,7 @@ function rentnest_core_handle_inquiry() {
 	if ( ! is_email( $data['email'] ) ) {
 		$errors[] = 'email';
 	}
-	if ( ! preg_match( '/^\d{4}-\d{2}-\d{2}$/', $data['move_in'] ) || $data['move_in'] < $view['min_date'] ) {
+	if ( ! rentnest_core_is_date( $data['move_in'] ) || $data['move_in'] < $view['min_date'] ) {
 		$errors[] = 'move_in';
 	}
 
@@ -147,6 +155,7 @@ function rentnest_core_handle_inquiry() {
 	if ( is_wp_error( $inquiry_id ) ) {
 		$redirect( 'error' );
 	}
+	rentnest_core_inquiry_count( $throttle );
 
 	foreach ( $data as $key => $value ) {
 		update_post_meta( $inquiry_id, 'fr_inq_' . $key, $value );
@@ -156,7 +165,7 @@ function rentnest_core_handle_inquiry() {
 	update_post_meta( $inquiry_id, 'fr_inq_flat_status', $view['status'] );
 	update_post_meta( $inquiry_id, 'fr_inq_status', 'new' );
 
-	$to   = apply_filters( 'frc_owner_email', apply_filters( 'rentnest_core_owner_email', get_option( 'admin_email' ) ) );
+	$to   = apply_filters( 'rentnest_core_owner_email', get_option( 'admin_email' ) );
 	$body = sprintf(
 		"%s\n\n%s: %s\n%s: %s\n%s: %s\n%s: %s\n%s: %d\n%s: %s\n\n%s\n\n%s",
 		$type . ' – ' . get_the_title( $flat ),
@@ -180,10 +189,72 @@ function rentnest_core_handle_inquiry() {
 		/* translators: %s: flat title */
 		sprintf( __( 'New inquiry for %s', 'rentnest-core' ), get_the_title( $flat ) ),
 		$body,
-		[ 'Reply-To: ' . $data['name'] . ' <' . $data['email'] . '>' ]
+		[ 'Reply-To: ' . rentnest_core_header_name( $data['name'] ) . ' <' . $data['email'] . '>' ]
 	);
 
 	$redirect( 'sent' );
+}
+
+/**
+ * Throttle bucket for the current visitor (a hash of the IP, never the IP itself).
+ *
+ * @return string Transient key.
+ */
+function rentnest_core_inquiry_throttle_key() {
+	// Runs on an uncached admin-post.php POST. REMOTE_ADDR is set by the server, and is
+	// validated as an IP; forwarded headers are ignored because visitors can spoof them.
+	// phpcs:ignore WordPressVIPMinimum.Variables.ServerVariables.UserControlledHeaders, WordPressVIPMinimum.Variables.RestrictedVariables.cache_constraints___SERVER__REMOTE_ADDR__
+	$ip = isset( $_SERVER['REMOTE_ADDR'] ) ? (string) filter_var( wp_unslash( $_SERVER['REMOTE_ADDR'] ), FILTER_VALIDATE_IP ) : '';
+	return 'rentnest_core_inq_' . md5( wp_salt( 'nonce' ) . $ip );
+}
+
+/**
+ * Inquiry rate limit: how many submissions one visitor may send per window.
+ *
+ * @return array{0:int,1:int} Maximum submissions, window length in seconds.
+ */
+function rentnest_core_inquiry_limit() {
+	/**
+	 * Filters the inquiry rate limit.
+	 *
+	 * @param array{0:int,1:int} $limit Maximum submissions and window in seconds. Default 3 per 10 minutes.
+	 */
+	$limit = apply_filters( 'rentnest_core_inquiry_limit', [ 3, 10 * MINUTE_IN_SECONDS ] );
+	return [ max( 1, (int) ( $limit[0] ?? 3 ) ), max( 1, (int) ( $limit[1] ?? 600 ) ) ];
+}
+
+/**
+ * Whether this visitor has used up their inquiries for the current window.
+ *
+ * @param string $key Throttle key.
+ * @return bool
+ */
+function rentnest_core_inquiry_is_throttled( $key ) {
+	list( $max ) = rentnest_core_inquiry_limit();
+	return (int) get_transient( $key ) >= $max;
+}
+
+/**
+ * Count one accepted inquiry against the visitor's window.
+ *
+ * @param string $key Throttle key.
+ * @return void
+ */
+function rentnest_core_inquiry_count( $key ) {
+	list( , $window ) = rentnest_core_inquiry_limit();
+	set_transient( $key, (int) get_transient( $key ) + 1, $window );
+}
+
+/**
+ * Make a visitor-supplied name safe for an email address header.
+ *
+ * Strips characters that would split or quote the address list.
+ *
+ * @param string $name Name.
+ * @return string
+ */
+function rentnest_core_header_name( $name ) {
+	return trim( preg_replace( '/[\r\n,;:"<>\\\\]+/', ' ', (string) $name ) );
 }
 
 /**

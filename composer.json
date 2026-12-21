@@ -9,6 +9,12 @@
 		"property"
 	],
 	"license": "GPL-2.0-or-later",
+	"authors": [
+		{
+			"name": "wpwheels",
+			"homepage": "https://wpwheels.com/"
+		}
+	],
 	"config": {
 		"allow-plugins": {
 			"dealerdirect/phpcodesniffer-composer-installer": true,

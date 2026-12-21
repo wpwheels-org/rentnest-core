@@ -112,7 +112,6 @@
 				<element value="RentNestCore" />
 				<element value="RENTNEST_CORE" />
 				<element value="rentnest_core_" />
-				<element value="frc_" />
 			</property>
 		</properties>
 	</rule>
