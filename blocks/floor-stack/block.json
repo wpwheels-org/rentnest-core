@@ -19,6 +19,10 @@
 				"permalink"
 			],
 			"default": "anchor"
+		},
+		"showDetails": {
+			"type": "boolean",
+			"default": true
 		}
 	},
 	"supports": {
