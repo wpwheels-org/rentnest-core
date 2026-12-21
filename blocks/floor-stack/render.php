@@ -80,7 +80,7 @@ $rentnest_core_classes = 'fr-stack' . ( $rentnest_core_details ? ' fr-stack--det
 		<?php foreach ( $rentnest_core_rows as $rentnest_core_row ) : ?>
 			<li class="fr-stack__floor fr-stack__floor--<?php echo esc_attr( $rentnest_core_row['view']['status'] ); ?>">
 				<a href="<?php echo esc_url( $rentnest_core_row['href'] ); ?>">
-					<span class="fr-stack__num"><?php echo esc_html( $rentnest_core_row['floor'] . 'F' ); ?></span>
+					<span class="fr-stack__num"><?php echo esc_html( rentnest_core_floor_short( $rentnest_core_row['floor'] ) ); ?></span>
 					<span class="fr-stack__body">
 						<span class="fr-stack__name"><?php echo esc_html( $rentnest_core_row['title'] ); ?></span>
 						<?php if ( $rentnest_core_details && $rentnest_core_row['meta'] ) : ?>

@@ -11,7 +11,7 @@ flat           Public. Archive at /flats/. Supports title, editor, excerpt, feat
 flat_inquiry   Private (Flats → Inquiries). Stores booking requests / future inquiries / waiting list.
 
 == Flat fields (post meta, prefix fr_) ==
-Listing & availability: floor (1–3), status, available_from, reserved_mode, intro
+Listing & availability: (floor: see Floors below), status, available_from, reserved_mode, intro
 Rent & deposit: rent, deposit, currency
 Layout & specs: bedrooms, bathrooms, area, area_unit, kitchen_living, furnishing
 Utilities: parking, water, electricity, internet, facilities (one per line)
@@ -41,6 +41,15 @@ flat-status, flat-cta, flat-facts, flat-field, flat-backdrop, floor-stack, flat-
 All are server-rendered. Editor/admin scripts are built from assets/js into assets/build.
 floor-stack can be limited to chosen floors (Floors setting). Its options are the floors that
 published flats use, read live from GET /wp-json/rentnest-core/v1/floors; nothing checked shows every floor.
+
+== Floors ==
+Floors are a taxonomy ("flat_floor"), managed like categories under Flats → Floors. Each floor
+has a name and a number (0 = ground, negatives = basements) that orders the house. Pick a flat's
+floor in the Floors panel of the flat editor; a flat sits on one floor (the last one ticked
+wins) and gets the default floor if none is ticked. Deleting a floor moves its flats to the
+default floor. The floor's number is mirrored into the flat's fr_floor meta for ordering,
+#floor-N anchors and the blocks; it is not edited in the Flat details box.
+Developers: rentnest_core_floors(), rentnest_core_set_flat_floor(), filter frc_floors.
 
 == Demo content ==
 wp rentnest-core demo            One flat per floor (all fields, photos, gallery), six blog posts,

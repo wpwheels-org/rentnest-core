@@ -83,7 +83,7 @@ function rentnest_core_render_meta_box( $post ) {
 				<div class="frc-grid">
 					<?php
 					foreach ( $fields as $key => $field ) {
-						if ( $section_key === $field['section'] ) {
+						if ( $section_key === $field['section'] && empty( $field['derived'] ) ) {
 							rentnest_core_render_field( $post->ID, $key, $field, $status );
 						}
 					}
@@ -217,6 +217,9 @@ function rentnest_core_save_meta_box( $post_id, $post ) {
 	$clean  = [];
 
 	foreach ( $fields as $key => $field ) {
+		if ( ! empty( $field['derived'] ) ) {
+			continue; // Set elsewhere (the floor comes from the Floor taxonomy).
+		}
 		$clean[ $key ] = rentnest_core_sanitize_field( $input[ $key ] ?? $field['default'], $field );
 	}
 

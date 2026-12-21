@@ -72,7 +72,8 @@ function rentnest_core_register_meta() {
 			[
 				'type'              => rentnest_core_meta_type( $field ),
 				'single'            => true,
-				'show_in_rest'      => true,
+				// Derived fields (the floor number) are written by the plugin, not by the editor.
+				'show_in_rest'      => empty( $field['derived'] ),
 				'sanitize_callback' => static function ( $value ) use ( $field ) {
 					return rentnest_core_sanitize_field( $value, $field );
 				},

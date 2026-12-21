@@ -25,29 +25,49 @@ function rentnest_core_sections() {
 }
 
 /**
- * Floors in this house. Only three floors exist.
+ * Generated name for a floor number (used for new floors and as a fallback).
  *
- * @return array<int,string>
+ * @param int $floor Floor number. 0 is the ground floor, negatives are basements.
+ * @return string
  */
-function rentnest_core_floors() {
-	return [
+function rentnest_core_default_floor_label( $floor ) {
+	$floor = (int) $floor;
+	$named = [
+		0 => __( 'Ground floor', 'rentnest-core' ),
 		1 => __( 'First floor', 'rentnest-core' ),
 		2 => __( 'Second floor', 'rentnest-core' ),
 		3 => __( 'Third floor', 'rentnest-core' ),
+		4 => __( 'Fourth floor', 'rentnest-core' ),
+		5 => __( 'Fifth floor', 'rentnest-core' ),
 	];
+	if ( isset( $named[ $floor ] ) ) {
+		return $named[ $floor ];
+	}
+	if ( $floor < 0 ) {
+		/* translators: %d: basement level, e.g. 1 */
+		return sprintf( __( 'Basement %d', 'rentnest-core' ), abs( $floor ) );
+	}
+	/* translators: %d: floor number */
+	return sprintf( __( 'Floor %d', 'rentnest-core' ), $floor );
 }
 
 /**
- * Human label for a floor number: the named floor when known, otherwise "4F".
+ * Compact floor marker: 1F, 2F… G for the ground floor, B1 for basements.
  *
  * @param int $floor Floor number.
  * @return string
  */
-function rentnest_core_floor_label( $floor ) {
+function rentnest_core_floor_short( $floor ) {
 	$floor = (int) $floor;
-	$named = rentnest_core_floors();
+	if ( 0 === $floor ) {
+		return _x( 'G', 'ground floor marker', 'rentnest-core' );
+	}
+	if ( $floor < 0 ) {
+		/* translators: %d: basement level */
+		return sprintf( _x( 'B%d', 'basement marker', 'rentnest-core' ), abs( $floor ) );
+	}
 	/* translators: %d: floor number */
-	return $named[ $floor ] ?? sprintf( __( 'Floor %d', 'rentnest-core' ), $floor );
+	return sprintf( _x( '%dF', 'floor marker', 'rentnest-core' ), $floor );
 }
 
 /**
@@ -130,13 +150,14 @@ function rentnest_core_fields() {
 	$fields = [
 		// Listing & availability.
 		'floor'          => [
+			// Not edited here: set from the Floor taxonomy (see includes/floors.php) and
+			// kept as a number so ordering, #floor-N anchors and blocks stay fast and simple.
 			'section' => 'availability',
 			'label'   => __( 'Floor', 'rentnest-core' ),
-			'type'    => 'select',
-			'options' => rentnest_core_floors(),
+			'type'    => 'int',
 			'default' => 1,
 			'cast'    => 'integer',
-			'help'    => __( 'One flat per floor. The home slider orders flats by floor.', 'rentnest-core' ),
+			'derived' => true,
 		],
 		'status'         => [
 			'section' => 'availability',
@@ -386,7 +407,7 @@ function rentnest_core_get( $post_id, $key ) {
 	}
 	$value = get_post_meta( $post_id, rentnest_core_meta_key( $key ), true );
 	if ( '' === $value || null === $value || false === $value ) {
-		return $fields[ $key ]['default'];
+		return 'floor' === $key ? rentnest_core_default_floor_number() : $fields[ $key ]['default'];
 	}
 	return $value;
 }
@@ -415,9 +436,11 @@ function rentnest_core_get_lines( $post_id, $key ) {
 function rentnest_core_display( $post_id, $key ) {
 	switch ( $key ) {
 		case 'floor_short':
-			return (int) rentnest_core_get( $post_id, 'floor' ) . 'F';
+			return rentnest_core_floor_short( (int) rentnest_core_get( $post_id, 'floor' ) );
 		case 'floor_number':
 			return (string) (int) rentnest_core_get( $post_id, 'floor' );
+		case 'floor':
+			return rentnest_core_floor_label( (int) rentnest_core_get( $post_id, 'floor' ) );
 		case 'rent':
 		case 'deposit':
 			$amount = (float) rentnest_core_get( $post_id, $key );

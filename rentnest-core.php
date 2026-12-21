@@ -20,6 +20,7 @@ define( 'RENTNEST_CORE_DIR', plugin_dir_path( __FILE__ ) );
 define( 'RENTNEST_CORE_URL', plugin_dir_url( __FILE__ ) );
 
 require_once RENTNEST_CORE_DIR . 'includes/fields.php';
+require_once RENTNEST_CORE_DIR . 'includes/floors.php';
 require_once RENTNEST_CORE_DIR . 'includes/status.php';
 require_once RENTNEST_CORE_DIR . 'includes/post-type.php';
 require_once RENTNEST_CORE_DIR . 'includes/metabox.php';

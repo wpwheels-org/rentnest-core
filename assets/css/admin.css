@@ -55,3 +55,8 @@
 .frc-pill--inq-approved { background: #dcefe5; color: #124a38; }
 
 .frc-pill--inq-rejected { background: #f7e0dd; color: #7a1e12; }
+
+/* Flats → Floors: floors are flat, so hide the inherited "Parent" control. */
+.taxonomy-flat_floor .term-parent-wrap { display: none; }
+
+.taxonomy-flat_floor .column-floor_number { width: 90px; }

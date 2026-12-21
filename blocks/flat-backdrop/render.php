@@ -14,7 +14,7 @@ $rentnest_core_id    = rentnest_core_block_flat_id( $block );
 $rentnest_core_floor = $rentnest_core_id ? (int) rentnest_core_get( $rentnest_core_id, 'floor' ) : 1;
 $rentnest_core_image = $rentnest_core_id ? get_the_post_thumbnail_url( $rentnest_core_id, 'full' ) : false;
 /* translators: %s: floor number, e.g. 1F */
-$rentnest_core_label = sprintf( __( 'Flat %s', 'rentnest-core' ), $rentnest_core_floor . 'F' );
+$rentnest_core_label = sprintf( __( 'Flat %s', 'rentnest-core' ), rentnest_core_floor_short( $rentnest_core_floor ) );
 
 // The id is the target of the #floor-N links in the header menu, hero button and floor stack.
 $rentnest_core_attrs = [
@@ -53,7 +53,7 @@ echo '<span class="fr-backdrop__shade" aria-hidden="true"></span>';
 echo '</div>';
 
 if ( ! empty( $attributes['showNumber'] ) ) {
-	printf( '<span class="fr-backdrop__num">%s</span>', esc_html( $rentnest_core_floor . 'F' ) );
+	printf( '<span class="fr-backdrop__num">%s</span>', esc_html( rentnest_core_floor_short( $rentnest_core_floor ) ) );
 }
 
 echo '</div>';
