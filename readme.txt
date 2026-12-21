@@ -71,7 +71,16 @@ Developers: rentnest_core_floors(), rentnest_core_set_flat_floor(), filter rentn
 wp rentnest-core demo            One flat per floor (all fields, photos, gallery), six blog posts,
                                  and Home/Blog pages set as the front and posts pages.
 wp rentnest-core demo --reset    Remove earlier demo content first (only items it created).
-Options: --only=flats|posts, --no-pages (leave Reading settings alone). Images are drawn locally.
+Options: --only=flats|posts, --no-pages (leave Reading settings alone). Uses photos from the
+uploads folder when present, otherwise draws placeholder images.
+
+On a live site use the bundled export instead: Tools → RentNest demo → Import demo content
+(or wp rentnest-core demo --xml). It reads demo/rentnest-demo.xml, adds the photos from
+demo/images/ (nothing is downloaded), relinks featured images and galleries, puts each flat on
+its floor, and can set Home/Blog as the front and posts pages. Items whose slug already exists
+are skipped, so running it again is safe. "Remove demo content" on the same screen deletes only
+what the demo created. The XML is a standard WordPress export, but the WordPress Importer
+plugin cannot fetch its photos, so use the RentNest demo screen.
 
 == Not included yet ==
 Tenant / contract records, contract-expiry reminders and the owner overview dashboard from the

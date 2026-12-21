@@ -44,17 +44,35 @@ class RentNest_Core_Demo_Command {
 	 * : Create Home/Blog pages and set them as the front and posts pages (default).
 	 * Use --no-pages to leave the Reading settings alone.
 	 *
+	 * [--xml]
+	 * : Import the bundled demo/rentnest-demo.xml with its bundled photos instead
+	 * of building the demo from the seed data (same as Tools → RentNest demo).
+	 * Use this on a live site. --only is ignored.
+	 *
 	 * ## EXAMPLES
 	 *
 	 *     wp rentnest-core demo
 	 *     wp rentnest-core demo --reset
 	 *     wp rentnest-core demo --only=posts
+	 *     wp rentnest-core demo --xml
 	 *
 	 * @param array $args       Positional arguments.
 	 * @param array $assoc_args Flags.
 	 * @return void
 	 */
 	public function __invoke( $args, $assoc_args ) {
+		if ( \WP_CLI\Utils\get_flag_value( $assoc_args, 'xml', false ) ) {
+			if ( \WP_CLI\Utils\get_flag_value( $assoc_args, 'reset', false ) ) {
+				$this->remove();
+			}
+			$result = RentNest_Core_Demo_Import::import( (bool) \WP_CLI\Utils\get_flag_value( $assoc_args, 'pages', true ) );
+			if ( is_wp_error( $result ) ) {
+				WP_CLI::error( $result->get_error_message() );
+			}
+			WP_CLI::success( sprintf( 'Imported %d items and %d photos (%d already existed): %s', $result['created'], $result['photos'], $result['skipped'], home_url( '/' ) ) );
+			return;
+		}
+
 		require_once ABSPATH . 'wp-admin/includes/image.php';
 
 		if ( ! function_exists( 'imagecreatetruecolor' ) ) {
@@ -86,50 +104,8 @@ class RentNest_Core_Demo_Command {
 	 * @return void
 	 */
 	private function remove() {
-		$ids         = get_posts(
-			[
-				'post_type'      => [ 'flat', 'post', 'page' ],
-				'post_status'    => 'any',
-				'posts_per_page' => -1,
-				'fields'         => 'ids',
-				'meta_key'       => self::MARK, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_query_meta_key
-				'no_found_rows'  => true,
-			]
-		);
-		$attachments = get_posts(
-			[
-				'post_type'      => 'attachment',
-				'post_status'    => 'inherit',
-				'posts_per_page' => -1,
-				'fields'         => 'ids',
-				'meta_key'       => self::MARK, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_query_meta_key
-				'no_found_rows'  => true,
-			]
-		);
-		foreach ( $attachments as $id ) {
-			wp_delete_attachment( $id, true );
-		}
-		foreach ( $ids as $id ) {
-			if ( (int) get_option( 'page_on_front' ) === $id || (int) get_option( 'page_for_posts' ) === $id ) {
-				update_option( 'show_on_front', 'posts' );
-				update_option( 'page_on_front', 0 );
-				update_option( 'page_for_posts', 0 );
-			}
-			wp_delete_post( $id, true );
-		}
-		foreach ( [ 'category', 'post_tag' ] as $taxonomy ) {
-			$terms = get_terms(
-				[
-					'taxonomy'   => $taxonomy,
-					'hide_empty' => false,
-					'meta_key'   => self::MARK, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_query_meta_key
-				]
-			);
-			foreach ( is_array( $terms ) ? $terms : [] as $term ) {
-				wp_delete_term( $term->term_id, $taxonomy );
-			}
-		}
-		WP_CLI::log( sprintf( 'Removed %d demo posts and %d demo images.', count( $ids ), count( $attachments ) ) );
+		$removed = RentNest_Core_Demo_Import::remove();
+		WP_CLI::log( sprintf( 'Removed %d demo posts and %d demo images.', $removed['posts'], $removed['photos'] ) );
 	}
 
 	/**
