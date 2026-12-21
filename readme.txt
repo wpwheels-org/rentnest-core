@@ -39,6 +39,14 @@ Every status change is logged (Availability history box).
 == Blocks (category "Flats") ==
 flat-status, flat-cta, flat-facts, flat-field, flat-backdrop, floor-stack, flat-gallery, inquiry-form
 All are server-rendered. Editor/admin scripts are built from assets/js into assets/build.
+floor-stack can be limited to chosen floors (Floors setting). Its options are the floors that
+published flats use, read live from GET /wp-json/rentnest-core/v1/floors; nothing checked shows every floor.
+
+== Demo content ==
+wp rentnest-core demo            One flat per floor (all fields, photos, gallery), six blog posts,
+                                 and Home/Blog pages set as the front and posts pages.
+wp rentnest-core demo --reset    Remove earlier demo content first (only items it created).
+Options: --only=flats|posts, --no-pages (leave Reading settings alone). Images are drawn locally.
 
 == Not included yet ==
 Tenant / contract records, contract-expiry reminders and the owner overview dashboard from the

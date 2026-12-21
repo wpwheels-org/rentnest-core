@@ -112,21 +112,34 @@ add_filter(
 /**
  * Get flats ordered by floor.
  *
- * @param string $order Sort direction.
+ * @param string $order  Sort direction.
+ * @param int[]  $floors Only flats on these floors. Empty means every floor.
  * @return WP_Post[]
  */
-function rentnest_core_get_flats( $order = 'ASC' ) {
-	return get_posts(
-		[
-			'post_type'      => 'flat',
-			'post_status'    => 'publish',
-			'posts_per_page' => 10,
-			'meta_key'       => rentnest_core_meta_key( 'floor' ), // phpcs:ignore WordPress.DB.SlowDBQuery.slow_query_meta_key
-			'orderby'        => 'meta_value_num',
-			'order'          => 'DESC' === $order ? 'DESC' : 'ASC',
-			'no_found_rows'  => true,
-		]
-	);
+function rentnest_core_get_flats( $order = 'ASC', $floors = [] ) {
+	$args = [
+		'post_type'      => 'flat',
+		'post_status'    => 'publish',
+		'posts_per_page' => 10,
+		'meta_key'       => rentnest_core_meta_key( 'floor' ), // phpcs:ignore WordPress.DB.SlowDBQuery.slow_query_meta_key
+		'orderby'        => 'meta_value_num',
+		'order'          => 'DESC' === $order ? 'DESC' : 'ASC',
+		'no_found_rows'  => true,
+	];
+
+	$floors = rentnest_core_sanitize_floors( $floors );
+	if ( $floors ) {
+		$args['meta_query'] = [ // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
+			[
+				'key'     => rentnest_core_meta_key( 'floor' ),
+				'value'   => $floors,
+				'compare' => 'IN',
+				'type'    => 'NUMERIC',
+			],
+		];
+	}
+
+	return get_posts( $args );
 }
 
 add_filter(
@@ -224,7 +237,7 @@ add_action(
 						sprintf(
 							/* translators: 1: floor name, 2: flat title, 3: flat title */
 							__( 'Two flats are set to the %1$s: “%2$s” and “%3$s”. Each floor should have one flat.', 'rentnest-core' ),
-							rentnest_core_floors()[ $floor ] ?? $floor,
+							rentnest_core_floor_label( $floor ),
 							$seen[ $floor ],
 							get_the_title( $flat )
 						)

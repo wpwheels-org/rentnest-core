@@ -9,6 +9,7 @@ defined( 'ABSPATH' ) || exit;
 
 add_action( 'init', 'rentnest_core_register_blocks' );
 add_filter( 'block_categories_all', 'rentnest_core_block_category' );
+add_action( 'rest_api_init', 'rentnest_core_register_block_routes' );
 
 /**
  * Register the editor script and every block folder.
@@ -19,7 +20,7 @@ function rentnest_core_register_blocks() {
 	wp_register_script(
 		'rentnest-core-blocks-editor',
 		RENTNEST_CORE_URL . 'assets/build/js/blocks-editor.js',
-		[ 'wp-blocks', 'wp-element', 'wp-block-editor', 'wp-components', 'wp-server-side-render', 'wp-i18n' ],
+		[ 'wp-blocks', 'wp-element', 'wp-block-editor', 'wp-components', 'wp-server-side-render', 'wp-i18n', 'wp-api-fetch' ],
 		RENTNEST_CORE_VERSION,
 		true
 	);
@@ -33,6 +34,30 @@ function rentnest_core_register_blocks() {
 	}
 
 	wp_add_inline_script( 'rentnest-core-blocks-editor', 'window.rentnestCoreBlocks = ' . wp_json_encode( $names ) . ';', 'before' );
+}
+
+/**
+ * REST routes the block editor controls read their options from.
+ *
+ * GET rentnest-core/v1/floors returns the floors published flats use, so the
+ * floor-stack Floors control always lists the current floors.
+ *
+ * @return void
+ */
+function rentnest_core_register_block_routes() {
+	register_rest_route(
+		'rentnest-core/v1',
+		'/floors',
+		[
+			'methods'             => WP_REST_Server::READABLE,
+			'callback'            => static function () {
+				return rest_ensure_response( rentnest_core_used_floors() );
+			},
+			'permission_callback' => static function () {
+				return current_user_can( 'edit_posts' );
+			},
+		]
+	);
 }
 
 /**

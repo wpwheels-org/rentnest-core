@@ -25,6 +25,7 @@ require_once RENTNEST_CORE_DIR . 'includes/post-type.php';
 require_once RENTNEST_CORE_DIR . 'includes/metabox.php';
 require_once RENTNEST_CORE_DIR . 'includes/inquiries.php';
 require_once RENTNEST_CORE_DIR . 'includes/blocks.php';
+require_once RENTNEST_CORE_DIR . 'includes/demo.php';
 
 register_activation_hook(
 	__FILE__,

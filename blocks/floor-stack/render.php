@@ -11,7 +11,8 @@ defined( 'ABSPATH' ) || exit;
 
 $rentnest_core_link      = 'anchor' === ( $attributes['linkTo'] ?? 'anchor' );
 $rentnest_core_details   = (bool) ( $attributes['showDetails'] ?? true );
-$rentnest_core_flats     = rentnest_core_get_flats( 'DESC' );
+$rentnest_core_floors    = rentnest_core_sanitize_floors( $attributes['floors'] ?? [] );
+$rentnest_core_flats     = rentnest_core_get_flats( 'DESC', $rentnest_core_floors );
 $rentnest_core_available = 0;
 $rentnest_core_rows      = [];
 
@@ -41,6 +42,18 @@ foreach ( $rentnest_core_flats as $rentnest_core_flat ) {
 		'rent'   => rentnest_core_display( $rentnest_core_id, 'rent' ),
 		'priced' => (float) rentnest_core_get( $rentnest_core_id, 'rent' ) > 0,
 	];
+}
+
+// Nothing to draw: explain why in the editor preview, print nothing on the site.
+if ( ! $rentnest_core_rows ) {
+	if ( defined( 'REST_REQUEST' ) && REST_REQUEST ) {
+		echo '<p class="frc-empty">' . esc_html(
+			$rentnest_core_floors
+				? __( 'No published flats on the selected floors. Choose other floors or clear the selection to show every floor.', 'rentnest-core' )
+				: __( 'Add a flat under Flats → Add flat to preview this block.', 'rentnest-core' )
+		) . '</p>';
+	}
+	return;
 }
 
 $rentnest_core_classes = 'fr-stack' . ( $rentnest_core_details ? ' fr-stack--details' : '' );

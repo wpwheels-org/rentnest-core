@@ -5,7 +5,7 @@
 	"title": "House floor stack",
 	"category": "flatrent",
 	"icon": "building",
-	"description": "The house drawn floor by floor (3F to 1F) with live status.",
+	"description": "The house drawn floor by floor (top floor first) with live status. Optionally limited to chosen floors.",
 	"textdomain": "rentnest-core",
 	"usesContext": [
 		"postId",
@@ -23,6 +23,13 @@
 		"showDetails": {
 			"type": "boolean",
 			"default": true
+		},
+		"floors": {
+			"type": "array",
+			"items": {
+				"type": "integer"
+			},
+			"default": []
 		}
 	},
 	"supports": {

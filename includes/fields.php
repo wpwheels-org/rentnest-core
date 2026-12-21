@@ -38,6 +38,83 @@ function rentnest_core_floors() {
 }
 
 /**
+ * Human label for a floor number: the named floor when known, otherwise "4F".
+ *
+ * @param int $floor Floor number.
+ * @return string
+ */
+function rentnest_core_floor_label( $floor ) {
+	$floor = (int) $floor;
+	$named = rentnest_core_floors();
+	/* translators: %d: floor number */
+	return $named[ $floor ] ?? sprintf( __( 'Floor %d', 'rentnest-core' ), $floor );
+}
+
+/**
+ * Floors that published flats actually use, lowest first, without duplicates.
+ *
+ * Read live from flat meta, so a new floor appears as soon as a flat on it is published.
+ *
+ * @return array<int,array{value:int,label:string,count:int}>
+ */
+function rentnest_core_used_floors() {
+	$ids = get_posts(
+		[
+			'post_type'      => 'flat',
+			'post_status'    => 'publish',
+			'posts_per_page' => -1,
+			'fields'         => 'ids',
+			'no_found_rows'  => true,
+		]
+	);
+	if ( ! $ids ) {
+		return [];
+	}
+	update_meta_cache( 'post', $ids );
+
+	$counts = [];
+	foreach ( $ids as $id ) {
+		$raw = get_post_meta( $id, rentnest_core_meta_key( 'floor' ), true );
+		if ( '' === $raw || ! is_numeric( $raw ) ) {
+			continue;
+		}
+		$floor            = (int) $raw;
+		$counts[ $floor ] = ( $counts[ $floor ] ?? 0 ) + 1;
+	}
+	ksort( $counts, SORT_NUMERIC );
+
+	$floors = [];
+	foreach ( $counts as $floor => $count ) {
+		$floors[] = [
+			'value' => (int) $floor,
+			'label' => rentnest_core_floor_label( $floor ),
+			'count' => $count,
+		];
+	}
+	return $floors;
+}
+
+/**
+ * Normalise a floors attribute to a sorted list of unique integers.
+ *
+ * @param mixed $floors Raw attribute value.
+ * @return int[]
+ */
+function rentnest_core_sanitize_floors( $floors ) {
+	if ( ! is_array( $floors ) ) {
+		return [];
+	}
+	$clean = [];
+	foreach ( $floors as $floor ) {
+		if ( is_numeric( $floor ) ) {
+			$clean[ (int) $floor ] = (int) $floor;
+		}
+	}
+	ksort( $clean, SORT_NUMERIC );
+	return array_values( $clean );
+}
+
+/**
  * All flat fields. Keys are stored as post meta with the `fr_` prefix.
  *
  * Types: text, textarea, lines (one item per line), int, number, date, select, gallery.
