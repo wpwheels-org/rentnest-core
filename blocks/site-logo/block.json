@@ -1,0 +1,46 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "flatrent/site-logo",
+	"title": "Site logo + transparent logo",
+	"category": "flatrent",
+	"icon": "admin-home",
+	"description": "Your logo for dark photos, plus a transparent version that is shown automatically on light backgrounds.",
+	"keywords": [
+		"logo",
+		"transparent",
+		"header"
+	],
+	"textdomain": "rentnest-core",
+	"attributes": {
+		"logoId": {
+			"type": "number",
+			"default": 0
+		},
+		"transparentLogoId": {
+			"type": "number",
+			"default": 0
+		},
+		"width": {
+			"type": "number",
+			"default": 140
+		},
+		"display": {
+			"type": "string",
+			"enum": [
+				"auto",
+				"logo",
+				"transparent"
+			],
+			"default": "auto"
+		}
+	},
+	"supports": {
+		"html": false,
+		"spacing": {
+			"margin": true
+		}
+	},
+	"editorScript": "rentnest-core-blocks-editor",
+	"render": "file:./render.php"
+}

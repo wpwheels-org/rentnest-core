@@ -17,11 +17,13 @@ add_action( 'rest_api_init', 'rentnest_core_register_block_routes' );
  * @return void
  */
 function rentnest_core_register_blocks() {
+	// The build time is the version, so browsers fetch the new file after every build.
+	$script = RENTNEST_CORE_DIR . 'assets/build/js/blocks-editor.js';
 	wp_register_script(
 		'rentnest-core-blocks-editor',
 		RENTNEST_CORE_URL . 'assets/build/js/blocks-editor.js',
-		[ 'wp-blocks', 'wp-element', 'wp-block-editor', 'wp-components', 'wp-server-side-render', 'wp-i18n', 'wp-api-fetch' ],
-		RENTNEST_CORE_VERSION,
+		[ 'wp-blocks', 'wp-element', 'wp-block-editor', 'wp-components', 'wp-server-side-render', 'wp-i18n', 'wp-api-fetch', 'wp-data', 'wp-core-data' ],
+		file_exists( $script ) ? (string) filemtime( $script ) : RENTNEST_CORE_VERSION,
 		true
 	);
 

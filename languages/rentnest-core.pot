@@ -1,0 +1,871 @@
+# Copyright (C) 2026 wpwheels
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: RentNest Core 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/rentnest-core\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-22T08:44:15+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+
+#. Plugin Name of the plugin
+#: rentnest-core.php
+#: includes/privacy.php:173
+msgid "RentNest Core"
+msgstr ""
+
+#. Description of the plugin
+#: rentnest-core.php
+msgid "Flat post type, availability fields, booking inquiries and dynamic blocks for the RentNest block theme."
+msgstr ""
+
+#. Author of the plugin
+#: rentnest-core.php
+msgid "wpwheels"
+msgstr ""
+
+#. Author URI of the plugin
+#: rentnest-core.php
+msgid "https://wpwheels.com/"
+msgstr ""
+
+#. translators: %s: floor number, e.g. 1F
+#: blocks/flat-backdrop/render.php:17
+#, php-format
+msgid "Flat %s"
+msgstr ""
+
+#. translators: %s: flat name
+#: blocks/flat-cta/render.php:32
+#, php-format
+msgid "for %s"
+msgstr ""
+
+#: blocks/flat-cta/render.php:44
+#: includes/post-type.php:29
+msgid "View flat"
+msgstr ""
+
+#: blocks/flat-facts/render.php:28
+msgid "Available date"
+msgstr ""
+
+#: blocks/flat-facts/render.php:39
+msgid "Now"
+msgstr ""
+
+#. translators: %d: number of photos
+#: blocks/flat-gallery/render.php:50
+#, php-format
+msgid "+%d photo"
+msgid_plural "+%d photos"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of bedrooms
+#: blocks/floor-stack/render.php:29
+#, php-format
+msgid "%s bed"
+msgid_plural "%s beds"
+msgstr[0] ""
+msgstr[1] ""
+
+#: blocks/floor-stack/render.php:52
+msgid "No published flats on the selected floors. Choose other floors or clear the selection to show every floor."
+msgstr ""
+
+#: blocks/floor-stack/render.php:53
+#: includes/blocks.php:122
+msgid "Add a flat under Flats → Add flat to preview this block."
+msgstr ""
+
+#: blocks/floor-stack/render.php:63
+msgid "Floor by floor"
+msgstr ""
+
+#. translators: 1: flats available now, 2: total flats
+#: blocks/floor-stack/render.php:70
+#, php-format
+msgid "%1$d of %2$d available"
+msgstr ""
+
+#: blocks/floor-stack/render.php:96
+msgid "/mo"
+msgstr ""
+
+#: blocks/floor-stack/render.php:108
+msgid "The house, floor by floor, with current availability"
+msgstr ""
+
+#: blocks/inquiry-form/render.php:20
+msgid "Request to book"
+msgstr ""
+
+#: blocks/inquiry-form/render.php:21
+msgid "Request a future booking"
+msgstr ""
+
+#: blocks/inquiry-form/render.php:22
+msgid "Join the waiting list"
+msgstr ""
+
+#: blocks/inquiry-form/render.php:27
+msgid "This flat’s availability changed before your request was sent, so it was not submitted. The details below are up to date."
+msgstr ""
+
+#: blocks/inquiry-form/render.php:28
+msgid "Please check the highlighted fields and try again."
+msgstr ""
+
+#: blocks/inquiry-form/render.php:29
+msgid "Your session expired. Please submit the form again."
+msgstr ""
+
+#: blocks/inquiry-form/render.php:30
+msgid "You have sent several requests in a short time. Please wait a few minutes and try again, or call the owner."
+msgstr ""
+
+#: blocks/inquiry-form/render.php:31
+msgid "Something went wrong while sending. Please try again or call the owner."
+msgstr ""
+
+#: blocks/inquiry-form/render.php:54
+msgid "Please check this field."
+msgstr ""
+
+#: blocks/inquiry-form/render.php:64
+msgid "Request received"
+msgstr ""
+
+#: blocks/inquiry-form/render.php:65
+msgid "Thank you. The owner will review it and contact you by phone or email. This is a request, not a confirmed tenancy."
+msgstr ""
+
+#: blocks/inquiry-form/render.php:88
+msgid "Not vacant yet."
+msgstr ""
+
+#. translators: %s: date
+#: blocks/inquiry-form/render.php:92
+#, php-format
+msgid "Inquire now for a move-in on or after %s."
+msgstr ""
+
+#: blocks/inquiry-form/render.php:105
+msgid "Leave this field empty"
+msgstr ""
+
+#: blocks/inquiry-form/render.php:113
+msgid "Full name"
+msgstr ""
+
+#: blocks/inquiry-form/render.php:114
+#: includes/inquiries.php:174
+#: includes/inquiries.php:282
+#: includes/privacy.php:88
+msgid "Phone"
+msgstr ""
+
+#: blocks/inquiry-form/render.php:120
+#: includes/inquiries.php:180
+#: includes/inquiries.php:285
+#: includes/privacy.php:91
+msgid "Occupants"
+msgstr ""
+
+#: blocks/inquiry-form/render.php:121
+#: includes/inquiries.php:176
+#: includes/inquiries.php:283
+#: includes/privacy.php:89
+msgid "Email"
+msgstr ""
+
+#: blocks/inquiry-form/render.php:128
+msgid "Preferred move-in date"
+msgstr ""
+
+#. translators: %s: date
+#: blocks/inquiry-form/render.php:133
+#, php-format
+msgid "Earliest move-in: %s"
+msgstr ""
+
+#: blocks/inquiry-form/render.php:137
+msgid "Employment / other details (optional)"
+msgstr ""
+
+#: blocks/inquiry-form/render.php:141
+#: includes/inquiries.php:287
+#: includes/privacy.php:93
+msgid "Message"
+msgstr ""
+
+#: blocks/inquiry-form/render.php:146
+msgid "This is a request, not a confirmed tenancy. The owner reviews every inquiry."
+msgstr ""
+
+#: includes/blocks.php:74
+#: includes/floors.php:448
+#: includes/post-type.php:23
+#: includes/post-type.php:35
+msgid "Flats"
+msgstr ""
+
+#: includes/fields.php:33
+msgid "Listing & availability"
+msgstr ""
+
+#: includes/fields.php:34
+msgid "Rent & deposit"
+msgstr ""
+
+#: includes/fields.php:35
+msgid "Layout & specs"
+msgstr ""
+
+#: includes/fields.php:36
+msgid "Utilities & facilities"
+msgstr ""
+
+#: includes/fields.php:37
+msgid "House rules & conditions"
+msgstr ""
+
+#: includes/fields.php:38
+msgid "Photo gallery"
+msgstr ""
+
+#: includes/fields.php:51
+msgid "Ground floor"
+msgstr ""
+
+#: includes/fields.php:52
+#: includes/floors.php:77
+msgid "First floor"
+msgstr ""
+
+#: includes/fields.php:53
+msgid "Second floor"
+msgstr ""
+
+#: includes/fields.php:54
+msgid "Third floor"
+msgstr ""
+
+#: includes/fields.php:55
+msgid "Fourth floor"
+msgstr ""
+
+#: includes/fields.php:56
+msgid "Fifth floor"
+msgstr ""
+
+#. translators: %d: basement level, e.g. 1
+#: includes/fields.php:63
+#, php-format
+msgid "Basement %d"
+msgstr ""
+
+#. translators: %d: floor number
+#: includes/fields.php:66
+#, php-format
+msgid "Floor %d"
+msgstr ""
+
+#: includes/fields.php:78
+msgctxt "ground floor marker"
+msgid "G"
+msgstr ""
+
+#. translators: %d: basement level
+#: includes/fields.php:82
+#, php-format
+msgctxt "basement marker"
+msgid "B%d"
+msgstr ""
+
+#. translators: %d: floor number
+#: includes/fields.php:85
+#, php-format
+msgctxt "floor marker"
+msgid "%dF"
+msgstr ""
+
+#: includes/fields.php:171
+#: includes/floors.php:46
+#: includes/post-type.php:156
+msgid "Floor"
+msgstr ""
+
+#: includes/fields.php:179
+msgid "Availability status"
+msgstr ""
+
+#: includes/fields.php:183
+msgid "Controls the public label and the booking button. Changing it never ends a tenancy."
+msgstr ""
+
+#: includes/fields.php:187
+msgid "Available from"
+msgstr ""
+
+#: includes/fields.php:190
+msgid "Required for “Available soon”. Set it after the current tenant’s expected move-out date."
+msgstr ""
+
+#: includes/fields.php:195
+msgid "While reserved, visitors can…"
+msgstr ""
+
+#: includes/fields.php:198
+msgid "Register interest (waiting list)"
+msgstr ""
+
+#: includes/fields.php:199
+msgid "Nothing – button disabled"
+msgstr ""
+
+#: includes/fields.php:206
+msgid "Short intro (home slider)"
+msgstr ""
+
+#: includes/fields.php:209
+msgid "One or two sentences shown on the full-screen floor slide."
+msgstr ""
+
+#: includes/fields.php:215
+msgid "Monthly rent"
+msgstr ""
+
+#: includes/fields.php:222
+msgid "Security deposit"
+msgstr ""
+
+#: includes/fields.php:226
+msgid "Leave 0 if no deposit applies."
+msgstr ""
+
+#: includes/fields.php:230
+msgid "Currency label"
+msgstr ""
+
+#: includes/fields.php:233
+msgid "Shown before amounts, e.g. NPR, USD, €."
+msgstr ""
+
+#: includes/fields.php:239
+msgid "Bedrooms"
+msgstr ""
+
+#: includes/fields.php:246
+msgid "Bathrooms"
+msgstr ""
+
+#: includes/fields.php:253
+msgid "Floor area"
+msgstr ""
+
+#: includes/fields.php:260
+msgid "Area unit"
+msgstr ""
+
+#: includes/fields.php:270
+msgid "Kitchen & living room"
+msgstr ""
+
+#: includes/fields.php:276
+msgid "Furnishing"
+msgstr ""
+
+#: includes/fields.php:279
+msgid "Unfurnished"
+msgstr ""
+
+#: includes/fields.php:280
+msgid "Semi-furnished"
+msgstr ""
+
+#: includes/fields.php:281
+msgid "Furnished"
+msgstr ""
+
+#: includes/fields.php:289
+msgid "Parking"
+msgstr ""
+
+#: includes/fields.php:295
+msgid "Water supply"
+msgstr ""
+
+#: includes/fields.php:301
+msgid "Electricity"
+msgstr ""
+
+#: includes/fields.php:307
+msgid "Internet"
+msgstr ""
+
+#: includes/fields.php:313
+msgid "Facility tags"
+msgstr ""
+
+#: includes/fields.php:316
+msgid "One per line, e.g. Balcony, Terrace access."
+msgstr ""
+
+#: includes/fields.php:322
+msgid "House rules & rental conditions"
+msgstr ""
+
+#: includes/fields.php:325
+msgid "One rule per line."
+msgstr ""
+
+#: includes/fields.php:329
+msgid "Maximum occupants"
+msgstr ""
+
+#: includes/fields.php:338
+msgid "Gallery images"
+msgstr ""
+
+#: includes/fields.php:341
+msgid "The featured image is the full-screen slide background; these appear on the detail page."
+msgstr ""
+
+#: includes/fields.php:463
+msgid "None"
+msgstr ""
+
+#: includes/fields.php:463
+msgid "On request"
+msgstr ""
+
+#: includes/floors.php:45
+#: includes/floors.php:47
+msgid "Floors"
+msgstr ""
+
+#: includes/floors.php:48
+msgid "All floors"
+msgstr ""
+
+#: includes/floors.php:49
+msgid "Edit floor"
+msgstr ""
+
+#: includes/floors.php:50
+msgid "View floor"
+msgstr ""
+
+#: includes/floors.php:51
+msgid "Update floor"
+msgstr ""
+
+#: includes/floors.php:52
+msgid "Add new floor"
+msgstr ""
+
+#: includes/floors.php:53
+msgid "New floor name"
+msgstr ""
+
+#: includes/floors.php:54
+msgid "Search floors"
+msgstr ""
+
+#: includes/floors.php:55
+msgid "No floors found."
+msgstr ""
+
+#: includes/floors.php:56
+msgid "No floors"
+msgstr ""
+
+#: includes/floors.php:57
+msgid "← Go to floors"
+msgstr ""
+
+#: includes/floors.php:58
+msgid "How the floor is shown on the site, e.g. “Garden level”."
+msgstr ""
+
+#: includes/floors.php:59
+msgid "Optional. Not shown on the site by default."
+msgstr ""
+
+#: includes/floors.php:61
+msgid "The floors of the house. Each flat sits on one floor."
+msgstr ""
+
+#. translators: 1: floor number, 2: floor name
+#: includes/floors.php:319
+#, php-format
+msgid "Floor number %1$d is already used by “%2$s”. Choose another number."
+msgstr ""
+
+#. translators: 1: floor number, 2: floor name
+#: includes/floors.php:344
+#, php-format
+msgid "Floor number %1$d is already used by “%2$s”, so the number was not changed."
+msgstr ""
+
+#: includes/floors.php:404
+#: includes/floors.php:421
+msgid "Floor number"
+msgstr ""
+
+#: includes/floors.php:406
+msgid "Orders the house, lowest first. 0 is the ground floor, negative numbers are basements. Each floor needs its own number."
+msgstr ""
+
+#: includes/floors.php:424
+msgid "Orders the house and sets the #floor-N link and 1F/2F marker. Changing it moves every flat on this floor with it."
+msgstr ""
+
+#: includes/floors.php:443
+msgid "Number"
+msgstr ""
+
+#: includes/inquiries.php:28
+msgid "New"
+msgstr ""
+
+#: includes/inquiries.php:29
+msgid "Contacted"
+msgstr ""
+
+#: includes/inquiries.php:30
+msgid "Approved"
+msgstr ""
+
+#: includes/inquiries.php:31
+msgid "Rejected"
+msgstr ""
+
+#: includes/inquiries.php:32
+msgid "Closed"
+msgstr ""
+
+#: includes/inquiries.php:46
+#: includes/inquiries.php:49
+msgid "Inquiries"
+msgstr ""
+
+#: includes/inquiries.php:47
+#: includes/inquiries.php:359
+msgid "Inquiry"
+msgstr ""
+
+#: includes/inquiries.php:48
+msgid "Review inquiry"
+msgstr ""
+
+#: includes/inquiries.php:50
+msgid "No inquiries yet."
+msgstr ""
+
+#: includes/inquiries.php:140
+msgid "Booking request"
+msgstr ""
+
+#: includes/inquiries.php:141
+msgid "Future rental inquiry"
+msgstr ""
+
+#: includes/inquiries.php:142
+msgid "Waiting list"
+msgstr ""
+
+#. translators: 1: inquiry type, 2: flat title, 3: applicant name
+#: includes/inquiries.php:151
+#, php-format
+msgid "%1$s – %2$s – %3$s"
+msgstr ""
+
+#: includes/inquiries.php:172
+#: includes/inquiries.php:281
+#: includes/privacy.php:87
+msgid "Name"
+msgstr ""
+
+#: includes/inquiries.php:178
+#: includes/inquiries.php:361
+msgid "Move-in"
+msgstr ""
+
+#: includes/inquiries.php:182
+#: includes/inquiries.php:286
+#: includes/privacy.php:92
+msgid "Employment / details"
+msgstr ""
+
+#. translators: %s: flat title
+#: includes/inquiries.php:190
+#, php-format
+msgid "New inquiry for %s"
+msgstr ""
+
+#: includes/inquiries.php:266
+msgid "Applicant"
+msgstr ""
+
+#: includes/inquiries.php:267
+msgid "Follow-up"
+msgstr ""
+
+#: includes/inquiries.php:279
+#: includes/inquiries.php:360
+#: includes/post-type.php:24
+#: includes/privacy.php:101
+msgid "Flat"
+msgstr ""
+
+#: includes/inquiries.php:280
+msgid "Type"
+msgstr ""
+
+#: includes/inquiries.php:284
+#: includes/privacy.php:90
+msgid "Preferred move-in"
+msgstr ""
+
+#: includes/inquiries.php:288
+#: includes/inquiries.php:363
+#: includes/privacy.php:105
+msgid "Received"
+msgstr ""
+
+#: includes/inquiries.php:296
+msgid "Approving an inquiry does not create a tenancy or change the flat’s status. Update the flat when the agreement is finalised."
+msgstr ""
+
+#: includes/inquiries.php:309
+#: includes/inquiries.php:362
+#: includes/post-type.php:157
+msgid "Status"
+msgstr ""
+
+#: includes/inquiries.php:322
+msgid "Owner notes"
+msgstr ""
+
+#: includes/metabox.php:19
+msgid "Flat details"
+msgstr ""
+
+#: includes/metabox.php:20
+msgid "Availability history"
+msgstr ""
+
+#: includes/metabox.php:42
+msgid "Choose gallery images"
+msgstr ""
+
+#: includes/metabox.php:43
+msgid "Use these images"
+msgstr ""
+
+#: includes/metabox.php:62
+msgid "Flat detail sections"
+msgstr ""
+
+#: includes/metabox.php:165
+msgid "Choose images"
+msgstr ""
+
+#: includes/metabox.php:166
+msgid "Clear"
+msgstr ""
+
+#: includes/metabox.php:231
+msgid "“Available soon” needs an “Available from” date. The status was not changed."
+msgstr ""
+
+#: includes/metabox.php:276
+msgid "No status changes recorded yet."
+msgstr ""
+
+#: includes/metabox.php:287
+msgid "Unknown"
+msgstr ""
+
+#: includes/post-type.php:25
+msgid "Add flat"
+msgstr ""
+
+#: includes/post-type.php:26
+msgid "Add new flat"
+msgstr ""
+
+#: includes/post-type.php:27
+msgid "Edit flat"
+msgstr ""
+
+#: includes/post-type.php:28
+msgid "New flat"
+msgstr ""
+
+#: includes/post-type.php:30
+msgid "All flats"
+msgstr ""
+
+#: includes/post-type.php:31
+msgid "Search flats"
+msgstr ""
+
+#: includes/post-type.php:32
+msgid "No flats found."
+msgstr ""
+
+#: includes/post-type.php:33
+msgid "Slide background photo"
+msgstr ""
+
+#: includes/post-type.php:34
+msgid "Set slide background photo"
+msgstr ""
+
+#: includes/post-type.php:53
+msgid "Describe the flat: layout, light, views, and who it suits…"
+msgstr ""
+
+#: includes/post-type.php:158
+msgid "Rent"
+msgstr ""
+
+#. translators: 1: floor name, 2: flat title, 3: flat title
+#: includes/post-type.php:240
+#, php-format
+msgid "Two flats are set to the %1$s: “%2$s” and “%3$s”. Each floor should have one flat."
+msgstr ""
+
+#: includes/privacy.php:29
+#: includes/privacy.php:43
+#: includes/privacy.php:117
+msgid "Flat inquiries"
+msgstr ""
+
+#. translators: %d: inquiry ID
+#: includes/privacy.php:151
+#, php-format
+msgid "Inquiry %d could not be deleted."
+msgstr ""
+
+#: includes/privacy.php:176
+msgid "When you send a booking request or inquiry for a flat, we store your name, phone number, email address, preferred move-in date, number of occupants, employment details and message, and email them to the owner. We keep them until the request is closed or you ask us to delete them. A one-way hash of your IP address is kept for up to 10 minutes to limit repeated submissions."
+msgstr ""
+
+#: includes/status.php:24
+msgid "Available – vacant and ready"
+msgstr ""
+
+#: includes/status.php:25
+msgid "Available now"
+msgstr ""
+
+#: includes/status.php:26
+msgid "Available"
+msgstr ""
+
+#: includes/status.php:27
+msgid "Book now"
+msgstr ""
+
+#: includes/status.php:29
+msgid "Vacant and ready for immediate move-in."
+msgstr ""
+
+#: includes/status.php:32
+msgid "Occupied – active tenancy"
+msgstr ""
+
+#: includes/status.php:33
+msgid "Currently occupied"
+msgstr ""
+
+#: includes/status.php:34
+msgid "Occupied"
+msgstr ""
+
+#: includes/status.php:35
+#: includes/status.php:61
+msgid "Unavailable"
+msgstr ""
+
+#: includes/status.php:37
+msgid "Let under an active agreement. Photos and details stay visible."
+msgstr ""
+
+#: includes/status.php:40
+msgid "Available soon – tenant leaving"
+msgstr ""
+
+#. translators: %s: date
+#: includes/status.php:42
+#, php-format
+msgid "Available from %s"
+msgstr ""
+
+#. translators: %s: date
+#: includes/status.php:44
+#, php-format
+msgid "From %s"
+msgstr ""
+
+#: includes/status.php:45
+msgid "Inquire now"
+msgstr ""
+
+#: includes/status.php:47
+msgid "Not vacant yet. Register for a move-in on or after this date."
+msgstr ""
+
+#: includes/status.php:50
+msgid "Reserved – booking pending"
+msgstr ""
+
+#: includes/status.php:51
+msgid "Reservation pending"
+msgstr ""
+
+#: includes/status.php:52
+msgid "Pending"
+msgstr ""
+
+#: includes/status.php:53
+msgid "Register interest"
+msgstr ""
+
+#: includes/status.php:55
+msgid "An application is under review. You can join the waiting list."
+msgstr ""
+
+#: includes/status.php:58
+msgid "Under maintenance"
+msgstr ""
+
+#: includes/status.php:59
+msgid "Temporarily unavailable"
+msgstr ""
+
+#: includes/status.php:60
+msgid "Maintenance"
+msgstr ""
+
+#: includes/status.php:63
+msgid "Closed for maintenance. Please check back soon."
+msgstr ""
+
+#: includes/status.php:93
+msgid "Available soon"
+msgstr ""
+
+#: includes/status.php:94
+msgid "Soon"
+msgstr ""

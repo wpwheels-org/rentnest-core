@@ -7,10 +7,11 @@
 ( function( wp ) {
 	const { registerBlockType, getBlockType } = wp.blocks;
 	const { createElement: el, Fragment, useState, useEffect } = wp.element;
-	const { useBlockProps, InspectorControls } = wp.blockEditor;
-	const { PanelBody, SelectControl, ToggleControl, TextControl, CheckboxControl, BaseControl, Button, Spinner, __experimentalNumberControl: NumberControl } = wp.components;
+	const { useBlockProps, InspectorControls, MediaUpload, MediaUploadCheck } = wp.blockEditor;
+	const { PanelBody, SelectControl, ToggleControl, TextControl, CheckboxControl, BaseControl, Button, Disabled, Spinner, __experimentalNumberControl: NumberControl } = wp.components;
 	const ServerSideRender = wp.serverSideRender;
 	const apiFetch = wp.apiFetch;
+	const { useSelect } = wp.data;
 	const { __, _n, sprintf } = wp.i18n;
 
 	const SKIP = [ 'className', 'lock', 'metadata', 'style', 'fontSize', 'textColor' ];
@@ -101,9 +102,48 @@
 		);
 	}
 
+	/**
+	 * Build a media library picker for an attribute that stores an image ID (0 = none).
+	 * @param {Object}  opts       Options.
+	 * @param {string}  opts.id    Control ID.
+	 * @param {string}  opts.label Label.
+	 * @param {string}  opts.help  Help text.
+	 * @param {boolean} opts.dark  Preview on a dark background, like the front page photos.
+	 * @return {Function} Control component.
+	 */
+	const imageControl = ( { id, label, help, dark } ) => function ImageControl( { value, onChange } ) {
+		const media = useSelect( ( select ) => value ? select( 'core' ).getMedia( value, { context: 'view' } ) : null, [ value ] );
+		return el( BaseControl, { id, label, help, __nextHasNoMarginBottom: true },
+			media && media.source_url ? el( 'div', {
+				style: { padding: '12px', marginBottom: '8px', borderRadius: '2px', border: '1px solid #ddd', background: dark ? '#141a18' : '#fff' },
+			}, el( 'img', { src: media.source_url, alt: '', style: { display: 'block', maxWidth: '100%', maxHeight: '80px' } } ) ) : null,
+			el( MediaUploadCheck, null, el( MediaUpload, {
+				allowedTypes: [ 'image' ],
+				value: value || undefined,
+				onSelect: ( image ) => onChange( image.id ),
+				render: ( { open } ) => el( 'div', { style: { display: 'flex', gap: '12px' } },
+					el( Button, { id, variant: 'secondary', onClick: open, 'aria-label': ( value ? __( 'Replace', 'rentnest-core' ) : __( 'Choose image', 'rentnest-core' ) ) + ': ' + label },
+						value ? __( 'Replace', 'rentnest-core' ) : __( 'Choose image', 'rentnest-core' ) ),
+					value ? el( Button, { variant: 'link', isDestructive: true, onClick: () => onChange( 0 ), 'aria-label': __( 'Remove', 'rentnest-core' ) + ': ' + label }, __( 'Remove', 'rentnest-core' ) ) : null,
+				),
+			} ) ),
+		);
+	};
+
 	// Attributes whose control is not derived from its type.
 	const CUSTOM = {
 		floors: FloorsControl,
+		logoId: imageControl( {
+			id: 'rentnest-core-logo',
+			label: __( 'Site logo', 'rentnest-core' ),
+			help: __( 'Shown over the dark photos on the front page. Empty: the WordPress site logo, or the site title.', 'rentnest-core' ),
+			dark: true,
+		} ),
+		transparentLogoId: imageControl( {
+			id: 'rentnest-core-transparent-logo',
+			label: __( 'Transparent logo', 'rentnest-core' ),
+			help: __( 'Transparent background with dark text, shown on light backgrounds and all other pages. Empty: the site logo is used.', 'rentnest-core' ),
+		} ),
 	};
 
 	function controlsFor( name, attributes, setAttributes ) {
@@ -159,13 +199,16 @@
 				controls.length
 					? el( InspectorControls, null, el( PanelBody, { title: __( 'Settings', 'rentnest-core' ) }, controls ) )
 					: null,
+				// Disabled: a followed link or sent form would navigate the editor canvas away and crash the editor.
 				el( 'div', blockProps,
-					el( ServerSideRender, {
-						block: name,
-						attributes: props.attributes,
-						urlQueryArgs: query,
-						skipBlockSupportAttributes: true,
-					} ),
+					el( Disabled, null,
+						el( ServerSideRender, {
+							block: name,
+							attributes: props.attributes,
+							urlQueryArgs: query,
+							skipBlockSupportAttributes: true,
+						} ),
+					),
 				),
 			);
 		};

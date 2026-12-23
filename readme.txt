@@ -53,10 +53,15 @@ Every status change is logged (Availability history box).
   photos are kept as site content.
 
 == Blocks (category "Flats") ==
-flat-status, flat-cta, flat-facts, flat-field, flat-backdrop, floor-stack, flat-gallery, inquiry-form
+flat-status, flat-cta, flat-facts, flat-field, flat-backdrop, floor-stack, flat-gallery, inquiry-form, site-logo
 All are server-rendered. Editor/admin scripts are built from assets/js into assets/build.
 floor-stack can be limited to chosen floors (Floors setting). Its options are the floors that
 published flats use, read live from GET /wp-json/rentnest-core/v1/floors; nothing checked shows every floor.
+site-logo holds two images: Site logo (for dark photos) and Transparent logo (dark text on a
+transparent background). On "Auto" the theme shows the site logo while the header sits over dark
+slides on the front page, and the transparent logo everywhere else; "Logo" or "Transparent" always
+shows that one. Logos taller than 80px are scaled down in the header.
+With no image it uses the WordPress site logo, then the site title.
 
 == Floors ==
 Floors are a taxonomy ("flat_floor"), managed like categories under Flats → Floors. Each floor
@@ -66,21 +71,6 @@ wins) and gets the default floor if none is ticked. Deleting a floor moves its f
 default floor. The floor's number is mirrored into the flat's fr_floor meta for ordering,
 #floor-N anchors and the blocks; it is not edited in the Flat details box.
 Developers: rentnest_core_floors(), rentnest_core_set_flat_floor(), filter rentnest_core_floors.
-
-== Demo content ==
-wp rentnest-core demo            One flat per floor (all fields, photos, gallery), six blog posts,
-                                 and Home/Blog pages set as the front and posts pages.
-wp rentnest-core demo --reset    Remove earlier demo content first (only items it created).
-Options: --only=flats|posts, --no-pages (leave Reading settings alone). Uses photos from the
-uploads folder when present, otherwise draws placeholder images.
-
-On a live site use the bundled export instead: Tools → RentNest demo → Import demo content
-(or wp rentnest-core demo --xml). It reads demo/rentnest-demo.xml, adds the photos from
-demo/images/ (nothing is downloaded), relinks featured images and galleries, puts each flat on
-its floor, and can set Home/Blog as the front and posts pages. Items whose slug already exists
-are skipped, so running it again is safe. "Remove demo content" on the same screen deletes only
-what the demo created. The XML is a standard WordPress export, but the WordPress Importer
-plugin cannot fetch its photos, so use the RentNest demo screen.
 
 == Not included yet ==
 Tenant / contract records, contract-expiry reminders and the owner overview dashboard from the
