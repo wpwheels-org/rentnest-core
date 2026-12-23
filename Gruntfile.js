@@ -11,13 +11,16 @@ module.exports = function( grunt ) {
 		'!assets/css/**', // exclude source assets/css
 		'!assets/js/**', // exclude source assets/js
 		'!assets/build/**/*.map',
-		'!vendor/bin/**', // exclude source vender/bin
+		'!vendor/**', // development tools only; the plugin loads nothing from vendor
 		'!cypress/**', // exclude Cypress tests
 		'!tests/**', // exclude unit tests
 		'!build/**', // exclude build output
 		'!package.json', // exclude lock files
 		'!package-lock.json', // exclude lock files
+		'!composer.json', // exclude composer manifest
 		'!composer.lock',
+		'!CLAUDE.md', // exclude AI assistant instructions
+		'!AGENTS.md', // exclude AI assistant instructions
 		'!*.config.js', // exclude config files used only for development
 		'!Gruntfile.js', // exclude this build file
 		'!webpack.config.js',
@@ -55,6 +58,8 @@ module.exports = function( grunt ) {
 				],
 			},
 			folder_v2: [ 'build/**' ],
+			// Unzipped package folder only; finished ZIPs are kept
+			staging: [ 'build/<%= pkg.name %>/**' ],
 		},
 
 		// Check text domain for WordPress i18n
@@ -91,9 +96,7 @@ module.exports = function( grunt ) {
 		// Copy task for pro version
 		copy: {
 			pro: {
-				options: {
-					dot: true, // include dotfiles/dotfolders (e.g. .distignore) EXCEPT those explicitly excluded above
-				},
+				// Dotfiles are skipped by default, which keeps .claude, .opencode and lint configs out
 				files: [ {
 					expand: true,
 					src: excludeCopyFilesPro,
@@ -113,7 +116,6 @@ module.exports = function( grunt ) {
 				cwd: 'build/<%= pkg.name %>/',
 				src: [ '**/*' ], // .wordpress-org is never copied into build/ in the first place, so no need to re-include it here
 				dest: '<%= pkg.name %>/',
-				dot: true, // ensure legitimate dotfiles/dotfolders that DID get copied are still zipped
 			},
 		},
 
@@ -143,8 +145,10 @@ module.exports = function( grunt ) {
 	// Build task
 	grunt.registerTask( 'build', [
 		'checktextdomain',
+		'clean:staging',
 		'copy:pro',
 		'compress:pro',
+		'clean:staging',
 		'finish',
 	] );
 

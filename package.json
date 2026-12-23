@@ -65,7 +65,7 @@
 		"cypress:open": "node_modules/.bin/cypress open",
 		"build:dev": "cross-env NODE_ENV=development npm-run-all 'build:!(dev|prod)'",
 		"build:js": "wp-scripts build --config ./webpack.config.js",
-		"build:prod": "npm run clean && cross-env NODE_ENV=production npm run build:js && npm run clean-maps && composer install --no-dev --optimize-autoloader --no-interaction",
+		"build:prod": "npm run clean && cross-env NODE_ENV=production npm run build:js && npm run clean-maps",
 		"i18n:make-pot": "wp i18n make-pot . languages/rentnest-core.pot --include=\"assets/js/**/*.js,*.php,includes/**/*.php,blocks/**/*.php\" --exclude=\"assets/build/**,node_modules/,cypress/,vendor/,tests/,build/,languages/\" --ignore-domain --allow-root",
 		"lint:css": "wp-scripts lint-style --ignore-path=.stylelintignore",
 		"lint:css:fix": "npm run lint:css -- --fix",
