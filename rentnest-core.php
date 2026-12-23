@@ -1,6 +1,7 @@
 <?php
 /**
  * Plugin Name:       RentNest Core
+ * Plugin URI:        https://wpwheels.com/plugins/rentnest-core/
  * Description:       Flat post type, availability fields, booking inquiries and dynamic blocks for the RentNest block theme.
  * Version:           1.0.0
  * Requires at least: 6.6
@@ -10,6 +11,7 @@
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       rentnest-core
+ * Domain Path:       /languages
  *
  * @package RentNestCore
  */
@@ -29,6 +31,7 @@ require_once RENTNEST_CORE_DIR . 'includes/metabox.php';
 require_once RENTNEST_CORE_DIR . 'includes/inquiries.php';
 require_once RENTNEST_CORE_DIR . 'includes/privacy.php';
 require_once RENTNEST_CORE_DIR . 'includes/blocks.php';
+require_once RENTNEST_CORE_DIR . 'includes/theme-notice.php';
 
 register_activation_hook(
 	__FILE__,

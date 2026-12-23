@@ -1,77 +1,135 @@
 === RentNest Core ===
-Contributors: wpwheels
-Tags: rental, property, flats, booking, block
-Requires at least: 6.6
-Tested up to: 7.2
-Requires PHP: 7.4
-Stable tag: 1.0.0
-License: GPLv2 or later
-License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Author URI          : https://wpwheels.com/
+Contributors        : wpwheels
+Tags                : rental, property, flats, booking, blocks
+Requires at least   : 6.6
+Tested up to        : 7.2
+Stable tag          : 1.0.0
+Requires PHP        : 7.4
+License             : GPLv2 or later
+License URI         : https://www.gnu.org/licenses/gpl-2.0.html
 
-Flats, availability and inquiries for the RentNest theme. Kept in a plugin so your
-flats and inquiries survive a theme change.
+RentNest Core lets you list the flats in your rental house, show live availability and receive booking inquiries, with blocks for the RentNest theme.
 
-== Post types ==
-flat           Public. Archive at /flats/. Supports title, editor, excerpt, featured image, revisions.
-flat_inquiry   Private (Flats → Inquiries). Stores booking requests / future inquiries / waiting list.
+== Description ==
 
-== Flat fields (post meta, prefix fr_) ==
-Listing & availability: (floor: see Floors below), status, available_from, reserved_mode, intro
-Rent & deposit: rent, deposit, currency
-Layout & specs: bedrooms, bathrooms, area, area_unit, kitchen_living, furnishing
-Utilities: parking, water, electricity, internet, facilities (one per line)
-Rules: house_rules (one per line), max_occupants
-Media: gallery (attachment IDs)
-All fields are defined once in includes/fields.php, registered with show_in_rest
-(usable by the REST API and block bindings), and editable in the "Flat details" meta box.
-Add or change fields with the rentnest_core_fields filter.
+RentNest Core adds everything a small rental house needs to WordPress: flats with rent, layout and house rules, floors you can name and order, an availability status for each flat, and an inquiry form that adapts to that status. It is made for the RentNest block theme by wpwheels. Your flats and inquiries are kept in the plugin, so they stay with your site if you change themes.
 
-== Statuses ==
-available → "Available now", Book now
-occupied → "Currently occupied", button disabled
-soon → "Available from <date>", Inquire now (date required; move-in must be on/after it)
-reserved → "Reservation pending", Register interest or disabled (owner's choice)
-maintenance → "Temporarily unavailable", button disabled
-Every status change is logged (Availability history box).
+### Useful Links
 
-== Booking rules ==
-- The button state is read from the database, and the form handler checks the status again
-  on submit, so stale pages or forced requests are rejected with a "conflict" message.
-- Submitting never creates a tenancy or changes a flat's status. The owner reviews each
-  inquiry (New / Contacted / Approved / Rejected / Closed + notes).
-- The owner is emailed (site admin email; change with the rentnest_core_owner_email filter).
-- Spam: a hidden honeypot field, and each visitor (by a hash of their IP) may send 3 requests
-  per 10 minutes; more get a "please wait" message. Change with the rentnest_core_inquiry_limit
-  filter, which returns [ max, seconds ].
-- Only Editors and Administrators (edit_others_posts) can see Flats → Inquiries.
+- Want to see RentNest in action before installing? [DEMO](https://demo.wpwheels.com/rentnest/)
+- Need any help with setup? Check out our [DOCUMENTATION](https://wpwheels.com/wp-documentation/)
+- For support, go to our support page [SUPPORT](https://wpwheels.com/support/)
+- [Terms and Conditions](https://wpwheels.com/terms-and-conditions/)
+- [Privacy Policy](https://wpwheels.com/privacy-policy/)
 
-== Privacy and uninstall ==
-- Tools → Export / Erase Personal Data finds inquiries by the applicant's email address.
-  Erasing deletes those inquiries.
-- Settings → Privacy → Policy guide has suggested text for your privacy policy.
-- Deleting the plugin removes all inquiries and the plugin's settings. Flats, floors and
-  photos are kept as site content.
+### What makes RentNest Core special:
 
-== Blocks (category "Flats") ==
-flat-status, flat-cta, flat-facts, flat-field, flat-backdrop, floor-stack, flat-gallery, inquiry-form, site-logo
-All are server-rendered. Editor/admin scripts are built from assets/js into assets/build.
-floor-stack can be limited to chosen floors (Floors setting). Its options are the floors that
-published flats use, read live from GET /wp-json/rentnest-core/v1/floors; nothing checked shows every floor.
-site-logo holds two images: Site logo (for dark photos) and Transparent logo (dark text on a
-transparent background). On "Auto" the theme shows the site logo while the header sits over dark
-slides on the front page, and the transparent logo everywhere else; "Logo" or "Transparent" always
-shows that one. Logos taller than 80px are scaled down in the header.
-With no image it uses the WordPress site logo, then the site title.
+* Show live availability: the badge and the booking button always follow the flat's status.
+* Receive booking requests, future inquiries and waiting list entries through one form.
+* Stay in control: a request never changes a flat's status or creates a tenancy. You review each one.
+* Get an email for every inquiry, and follow it up under Flats → Inquiries (New, Contacted, Approved, Rejected or Closed, with notes).
+* Name and order your floors, from basements to the top floor.
+* Describe each flat in full: rent, deposit, bedrooms, area, furnishing, utilities, facilities, house rules and a photo gallery.
+* Keep spam down with a hidden honeypot field and a limit on repeated requests.
+* Respect privacy: inquiries work with the WordPress tools for exporting and erasing personal data.
+* See when a flat's status changed in its availability history.
 
-== Floors ==
-Floors are a taxonomy ("flat_floor"), managed like categories under Flats → Floors. Each floor
-has a name and a number (0 = ground, negatives = basements) that orders the house. Pick a flat's
-floor in the Floors panel of the flat editor; a flat sits on one floor (the last one ticked
-wins) and gets the default floor if none is ticked. Deleting a floor moves its flats to the
-default floor. The floor's number is mirrored into the flat's fr_floor meta for ordering,
-#floor-N anchors and the blocks; it is not edited in the Flat details box.
-Developers: rentnest_core_floors(), rentnest_core_set_flat_floor(), filter rentnest_core_floors.
+### 9 Blocks for Your Flats
 
-== Not included yet ==
-Tenant / contract records, contract-expiry reminders and the owner overview dashboard from the
-requirements document. The data model leaves room for them as a separate "tenancy" post type.
+Find them in the block editor under the "Flats" category.
+
+* **Flat status** – Shows an availability badge, such as Available now, Currently occupied or Available from a date.
+* **Flat booking button** – Shows Book now, Inquire now or a disabled button, depending on the flat's status.
+* **Flat facts** – Lists the key facts as a grid, a compact row or a utilities list.
+* **Flat field** – Shows one detail of a flat, such as its floor, intro, rent or facilities.
+* **Flat slide backdrop** – Adds a full-screen parallax background from the featured image, with the outlined floor number.
+* **Flat gallery** – Shows the featured image together with the flat's gallery photos.
+* **House floor stack** – Draws the house floor by floor with live status. It can be limited to the floors you choose.
+* **Flat inquiry form** – Shows the booking, future inquiry or waiting list form that matches the flat's status.
+* **Site logo + transparent logo** – Holds two versions of your logo, so the RentNest theme can show the right one on dark photos and light backgrounds.
+
+### Availability Statuses
+
+* **Available** – Shown as "Available now", with a Book now button.
+* **Occupied** – Shown as "Currently occupied", with the button disabled.
+* **Available soon** – Shown as "Available from" your date, with an Inquire now button. The move-in date must be on or after that date.
+* **Reserved** – Shown as "Reservation pending", with a Register interest button or a disabled button, as you prefer.
+* **Under maintenance** – Shown as "Temporarily unavailable", with the button disabled.
+
+### For Developers
+
+Flat fields are post meta with the `fr_` prefix. They are available in the REST API and to block bindings. Use these filters to adapt the plugin:
+
+* `rentnest_core_fields` – Add or change flat fields.
+* `rentnest_core_floors` – Change the list of floors.
+* `rentnest_core_flat_view` – Change the availability details shown for a flat.
+* `rentnest_core_backdrop_fallback` – Set the backdrop image for flats without a photo.
+* `rentnest_core_owner_email` – Change who receives inquiry emails.
+* `rentnest_core_inquiry_limit` – Change the request limit, as `[ max, seconds ]`.
+* `rentnest_core_theme_url` – Change the theme link in the admin notice.
+
+### Connect with our team and community
+
+* **[https://www.facebook.com/groups/wpwheelscommunity/](https://www.facebook.com/groups/wpwheelscommunity/)**
+* **[https://www.facebook.com/wpwheels/](https://www.facebook.com/wpwheels/)**
+* **[https://twitter.com/wpwheels/](https://twitter.com/wpwheels/)**
+* **[https://www.instagram.com/wpwheels/](https://www.instagram.com/wpwheels/)**
+* **[https://linkedin.com/company/wpwheels/](https://linkedin.com/company/wpwheels/)**
+* **[https://www.tiktok.com/@wpwheels](https://www.tiktok.com/@wpwheels)**
+* **[https://www.youtube.com/@WPWheels](https://www.youtube.com/@WPWheels)**
+
+== Installation ==
+
+1. Upload the `rentnest-core` folder to your `/wp-content/plugins/` directory, or upload the plugin's ZIP file under Plugins → Add New → Upload Plugin.
+2. Activate RentNest Core through the 'Plugins' menu in WordPress.
+3. Install and activate the RentNest theme. Until you do, a notice in the dashboard helps you with it.
+4. Name your floors under Flats → Floors.
+5. Add your first flat under Flats → Add flat, choose its floor and set its status.
+
+== Frequently Asked Questions ==
+
+= Do I need the RentNest theme? =
+
+The plugin is made for the RentNest theme, which provides the full-screen, floor-by-floor design and the styles for the blocks. With another theme your flats, floors and inquiries still work, but you will need to style the blocks yourself.
+
+= Does a booking request reserve the flat? =
+
+No. A request is saved and emailed to you. The flat's status only changes when you change it.
+
+= Who receives the inquiries? =
+
+They are emailed to the site's administration email address and saved under Flats → Inquiries. Only Editors and Administrators can see them there.
+
+= What happens if a flat's status changes while someone fills in the form? =
+
+The status is checked again when the form is sent. If the flat no longer accepts that request, the visitor is told and nothing is submitted.
+
+= How do floors work? =
+
+Each floor has a name and a number: 0 is the ground floor and negative numbers are basements. A flat sits on one floor. If you delete a floor, its flats move to the default floor.
+
+= Which logo size should I use? =
+
+Any size works. In the RentNest header, logos taller than 80 pixels are scaled down to fit. Without an image, the block shows your WordPress site logo, then the site title.
+
+= How does the plugin handle personal data? =
+
+Inquiries can be found by email address under Tools → Export Personal Data and Tools → Erase Personal Data. Suggested text for your privacy policy is in the policy guide under Settings → Privacy.
+
+= What is removed when I delete the plugin? =
+
+All inquiries and the plugin's settings are deleted. Your flats, floors and photos are kept, so they come back if you install the plugin again.
+
+= Can it manage tenants and contracts? =
+
+Not yet. Tenant records, contract reminders and an owner dashboard are not included.
+
+== Copyright ==
+
+RentNest Core, Copyright (C) 2026, WPWheels https://wpwheels.com/
+RentNest Core plugin is distributed under the terms of the GNU GPL.
+
+== Credits ==
+
+RentNest Core does not bundle any third-party libraries.

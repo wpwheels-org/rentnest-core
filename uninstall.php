@@ -37,6 +37,9 @@ function rentnest_core_uninstall_site() {
 	delete_option( 'rentnest_core_floors' );
 }
 
+// User meta is shared by every site of a network, so it is removed once.
+delete_metadata( 'user', 0, 'rentnest_core_theme_notice_dismissed', '', true );
+
 if ( is_multisite() ) {
 	foreach ( get_sites( [ 'fields' => 'ids' ] ) as $rentnest_core_site ) {
 		switch_to_blog( $rentnest_core_site ); // phpcs:ignore WordPressVIPMinimum.Functions.RestrictedFunctions.switch_to_blog_switch_to_blog -- only the database is needed here.
