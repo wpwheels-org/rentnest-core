@@ -8,7 +8,7 @@ parameters:
 		- vendor/php-stubs/wordpress-stubs/wordpress-stubs.php
 		- tests/phpstan-bootstrap.php
 	paths:
-		- flatrent-core.php
+		- rentnest-core.php
 		- includes/
 		- blocks/
 	excludePaths:

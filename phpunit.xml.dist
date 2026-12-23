@@ -21,7 +21,7 @@
 
 	<coverage processUncoveredFiles="false">
 		<include>
-			<file>./flatrent-core.php</file>
+			<file>./rentnest-core.php</file>
 		</include>
 		
 		<exclude>

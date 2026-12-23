@@ -61,20 +61,18 @@ $rentnest_core_classes = 'fr-stack' . ( $rentnest_core_details ? ' fr-stack--det
 <figure <?php echo get_block_wrapper_attributes( [ 'class' => $rentnest_core_classes ] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 	<div class="fr-stack__head">
 		<span class="fr-stack__title"><?php esc_html_e( 'Floor by floor', 'rentnest-core' ); ?></span>
-		<?php if ( $rentnest_core_rows ) : ?>
-			<span class="fr-stack__count<?php echo $rentnest_core_available ? ' fr-stack__count--open' : ''; ?>"><span class="fr-stack__pulse" aria-hidden="true"></span>
-				<?php
-				echo esc_html(
-					sprintf(
-						/* translators: 1: flats available now, 2: total flats */
-						__( '%1$d of %2$d available', 'rentnest-core' ),
-						$rentnest_core_available,
-						count( $rentnest_core_rows )
-					)
-				);
-				?>
-			</span>
-		<?php endif; ?>
+		<span class="fr-stack__count<?php echo $rentnest_core_available ? ' fr-stack__count--open' : ''; ?>"><span class="fr-stack__pulse" aria-hidden="true"></span>
+			<?php
+			echo esc_html(
+				sprintf(
+					/* translators: 1: flats available now, 2: total flats */
+					__( '%1$d of %2$d available', 'rentnest-core' ),
+					$rentnest_core_available,
+					count( $rentnest_core_rows )
+				)
+			);
+			?>
+		</span>
 	</div>
 	<ol class="fr-stack__floors">
 		<?php foreach ( $rentnest_core_rows as $rentnest_core_row ) : ?>

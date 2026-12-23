@@ -402,7 +402,7 @@ function rentnest_core_floor_add_field() {
 	?>
 	<div class="form-field term-floor-number-wrap">
 		<label for="floor_number"><?php esc_html_e( 'Floor number', 'rentnest-core' ); ?></label>
-		<input type="number" name="floor_number" id="floor_number" value="<?php echo esc_attr( rentnest_core_next_floor_number() ); ?>" min="<?php echo esc_attr( RENTNEST_CORE_FLOOR_MIN ); ?>" max="<?php echo esc_attr( RENTNEST_CORE_FLOOR_MAX ); ?>" step="1" aria-describedby="floor-number-description">
+		<input type="number" name="floor_number" id="floor_number" value="<?php echo esc_attr( (string) rentnest_core_next_floor_number() ); ?>" min="<?php echo esc_attr( (string) RENTNEST_CORE_FLOOR_MIN ); ?>" max="<?php echo esc_attr( (string) RENTNEST_CORE_FLOOR_MAX ); ?>" step="1" aria-describedby="floor-number-description">
 		<p id="floor-number-description"><?php esc_html_e( 'Orders the house, lowest first. 0 is the ground floor, negative numbers are basements. Each floor needs its own number.', 'rentnest-core' ); ?></p>
 	</div>
 	<?php
@@ -420,7 +420,7 @@ function rentnest_core_floor_edit_field( $term ) {
 	<tr class="form-field term-floor-number-wrap">
 		<th scope="row"><label for="floor_number"><?php esc_html_e( 'Floor number', 'rentnest-core' ); ?></label></th>
 		<td>
-			<input type="number" name="floor_number" id="floor_number" value="<?php echo esc_attr( (string) $number ); ?>" min="<?php echo esc_attr( RENTNEST_CORE_FLOOR_MIN ); ?>" max="<?php echo esc_attr( RENTNEST_CORE_FLOOR_MAX ); ?>" step="1" aria-describedby="floor-number-description">
+			<input type="number" name="floor_number" id="floor_number" value="<?php echo esc_attr( (string) $number ); ?>" min="<?php echo esc_attr( (string) RENTNEST_CORE_FLOOR_MIN ); ?>" max="<?php echo esc_attr( (string) RENTNEST_CORE_FLOOR_MAX ); ?>" step="1" aria-describedby="floor-number-description">
 			<p class="description" id="floor-number-description"><?php esc_html_e( 'Orders the house and sets the #floor-N link and 1F/2F marker. Changing it moves every flat on this floor with it.', 'rentnest-core' ); ?></p>
 		</td>
 	</tr>
