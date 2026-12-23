@@ -13,8 +13,11 @@ $rentnest_core_id    = rentnest_core_block_flat_id( $block );
 $rentnest_core_view  = $rentnest_core_id ? rentnest_core_flat_view( $rentnest_core_id ) : rentnest_core_flat_view( 0 );
 $rentnest_core_nonce = wp_create_nonce( 'rentnest_core_inquiry_' . $rentnest_core_id );
 
+// Read-only result of the redirect after a submission: it picks a notice and highlights fields, and saves nothing.
+// phpcs:disable WordPress.Security.NonceVerification.Recommended
 $rentnest_core_result = isset( $_GET['fr_inquiry'] ) ? sanitize_key( wp_unslash( $_GET['fr_inquiry'] ) ) : '';
 $rentnest_core_bad    = isset( $_GET['fr_fields'] ) ? array_map( 'sanitize_key', explode( ',', sanitize_text_field( wp_unslash( $_GET['fr_fields'] ) ) ) ) : [];
+// phpcs:enable WordPress.Security.NonceVerification.Recommended
 
 $rentnest_core_titles = [
 	'book'     => __( 'Request to book', 'rentnest-core' ),

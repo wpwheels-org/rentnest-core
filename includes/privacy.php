@@ -68,7 +68,7 @@ function rentnest_core_privacy_inquiries( $email, $page ) {
 			'order'            => 'ASC',
 			'no_found_rows'    => true,
 			'suppress_filters' => false,
-			'meta_key'         => 'fr_inq_email', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_query_meta_key
+			'meta_key'         => 'fr_inq_email', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- only runs for a personal data export or erase request.
 			'meta_value'       => $email, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value
 		]
 	);

@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-23T03:35:20+00:00\n"
+"POT-Creation-Date: 2026-12-23T05:32:42+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 
@@ -17,6 +17,11 @@ msgstr ""
 #: rentnest-core.php
 #: includes/privacy.php:173
 msgid "RentNest Core"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: rentnest-core.php
+msgid "https://wpwheels.com/plugins/rentnest-core/"
 msgstr ""
 
 #. Description of the plugin
@@ -102,110 +107,110 @@ msgstr ""
 msgid "The house, floor by floor, with current availability"
 msgstr ""
 
-#: blocks/inquiry-form/render.php:20
+#: blocks/inquiry-form/render.php:23
 msgid "Request to book"
 msgstr ""
 
-#: blocks/inquiry-form/render.php:21
+#: blocks/inquiry-form/render.php:24
 msgid "Request a future booking"
 msgstr ""
 
-#: blocks/inquiry-form/render.php:22
+#: blocks/inquiry-form/render.php:25
 msgid "Join the waiting list"
 msgstr ""
 
-#: blocks/inquiry-form/render.php:27
+#: blocks/inquiry-form/render.php:30
 msgid "This flat’s availability changed before your request was sent, so it was not submitted. The details below are up to date."
 msgstr ""
 
-#: blocks/inquiry-form/render.php:28
+#: blocks/inquiry-form/render.php:31
 msgid "Please check the highlighted fields and try again."
 msgstr ""
 
-#: blocks/inquiry-form/render.php:29
+#: blocks/inquiry-form/render.php:32
 msgid "Your session expired. Please submit the form again."
 msgstr ""
 
-#: blocks/inquiry-form/render.php:30
+#: blocks/inquiry-form/render.php:33
 msgid "You have sent several requests in a short time. Please wait a few minutes and try again, or call the owner."
 msgstr ""
 
-#: blocks/inquiry-form/render.php:31
+#: blocks/inquiry-form/render.php:34
 msgid "Something went wrong while sending. Please try again or call the owner."
 msgstr ""
 
-#: blocks/inquiry-form/render.php:54
+#: blocks/inquiry-form/render.php:57
 msgid "Please check this field."
 msgstr ""
 
-#: blocks/inquiry-form/render.php:64
+#: blocks/inquiry-form/render.php:67
 msgid "Request received"
 msgstr ""
 
-#: blocks/inquiry-form/render.php:65
+#: blocks/inquiry-form/render.php:68
 msgid "Thank you. The owner will review it and contact you by phone or email. This is a request, not a confirmed tenancy."
 msgstr ""
 
-#: blocks/inquiry-form/render.php:88
+#: blocks/inquiry-form/render.php:91
 msgid "Not vacant yet."
 msgstr ""
 
 #. translators: %s: date
-#: blocks/inquiry-form/render.php:92
+#: blocks/inquiry-form/render.php:95
 #, php-format
 msgid "Inquire now for a move-in on or after %s."
 msgstr ""
 
-#: blocks/inquiry-form/render.php:105
+#: blocks/inquiry-form/render.php:108
 msgid "Leave this field empty"
 msgstr ""
 
-#: blocks/inquiry-form/render.php:113
+#: blocks/inquiry-form/render.php:116
 msgid "Full name"
 msgstr ""
 
-#: blocks/inquiry-form/render.php:114
+#: blocks/inquiry-form/render.php:117
 #: includes/inquiries.php:174
 #: includes/inquiries.php:282
 #: includes/privacy.php:88
 msgid "Phone"
 msgstr ""
 
-#: blocks/inquiry-form/render.php:120
+#: blocks/inquiry-form/render.php:123
 #: includes/inquiries.php:180
 #: includes/inquiries.php:285
 #: includes/privacy.php:91
 msgid "Occupants"
 msgstr ""
 
-#: blocks/inquiry-form/render.php:121
+#: blocks/inquiry-form/render.php:124
 #: includes/inquiries.php:176
 #: includes/inquiries.php:283
 #: includes/privacy.php:89
 msgid "Email"
 msgstr ""
 
-#: blocks/inquiry-form/render.php:128
+#: blocks/inquiry-form/render.php:131
 msgid "Preferred move-in date"
 msgstr ""
 
 #. translators: %s: date
-#: blocks/inquiry-form/render.php:133
+#: blocks/inquiry-form/render.php:136
 #, php-format
 msgid "Earliest move-in: %s"
 msgstr ""
 
-#: blocks/inquiry-form/render.php:137
+#: blocks/inquiry-form/render.php:140
 msgid "Employment / other details (optional)"
 msgstr ""
 
-#: blocks/inquiry-form/render.php:141
+#: blocks/inquiry-form/render.php:144
 #: includes/inquiries.php:287
 #: includes/privacy.php:93
 msgid "Message"
 msgstr ""
 
-#: blocks/inquiry-form/render.php:146
+#: blocks/inquiry-form/render.php:149
 msgid "This is a request, not a confirmed tenancy. The owner reviews every inquiry."
 msgstr ""
 
@@ -868,4 +873,40 @@ msgstr ""
 
 #: includes/status.php:94
 msgid "Soon"
+msgstr ""
+
+#: includes/theme-notice.php:79
+msgid "RentNest Core works best with the official RentNest theme by wpwheels."
+msgstr ""
+
+#: includes/theme-notice.php:81
+msgid "The theme is installed but not active. Activate it to get the full-screen, floor-by-floor design for your flats."
+msgstr ""
+
+#: includes/theme-notice.php:83
+msgid "Activate RentNest"
+msgstr ""
+
+#: includes/theme-notice.php:93
+msgid "Download the theme from wpwheels, then go to Add Themes, click “Upload Theme” and choose the ZIP file to get the full-screen, floor-by-floor design for your flats."
+msgstr ""
+
+#: includes/theme-notice.php:95
+msgid "Get the RentNest theme"
+msgstr ""
+
+#: includes/theme-notice.php:95
+msgid "(opens in a new tab)"
+msgstr ""
+
+#: includes/theme-notice.php:96
+msgid "Go to Add Themes"
+msgstr ""
+
+#: includes/theme-notice.php:98
+msgid "Don’t show again"
+msgstr ""
+
+#: includes/theme-notice.php:112
+msgid "Sorry, you are not allowed to do that."
 msgstr ""

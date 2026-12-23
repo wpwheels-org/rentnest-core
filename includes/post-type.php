@@ -102,7 +102,7 @@ add_filter(
 	static function ( $query ) {
 		$type = isset( $query['post_type'] ) ? (array) $query['post_type'] : [];
 		if ( [ 'flat' ] === $type ) {
-			$query['meta_key'] = rentnest_core_meta_key( 'floor' ); // phpcs:ignore WordPress.DB.SlowDBQuery.slow_query_meta_key
+			$query['meta_key'] = rentnest_core_meta_key( 'floor' ); // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- sorts a handful of flats by floor.
 			$query['orderby']  = 'meta_value_num';
 			$query['order']    = 'ASC';
 		}
@@ -122,7 +122,7 @@ function rentnest_core_get_flats( $order = 'ASC', $floors = [] ) {
 		'post_type'      => 'flat',
 		'post_status'    => 'publish',
 		'posts_per_page' => 10,
-		'meta_key'       => rentnest_core_meta_key( 'floor' ), // phpcs:ignore WordPress.DB.SlowDBQuery.slow_query_meta_key
+		'meta_key'       => rentnest_core_meta_key( 'floor' ), // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- sorts a handful of flats by floor.
 		'orderby'        => 'meta_value_num',
 		'order'          => 'DESC' === $order ? 'DESC' : 'ASC',
 		'no_found_rows'  => true,

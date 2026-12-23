@@ -8,8 +8,6 @@ module.exports = function( grunt ) {
 		'!.git/**', // exclude git directory
 		'!.gitignore', // exclude git config
 		'!.distignore', // exclude distignore file itself
-		'!assets/css/**', // exclude source assets/css
-		'!assets/js/**', // exclude source assets/js
 		'!assets/build/**/*.map',
 		'!vendor/**', // development tools only; the plugin loads nothing from vendor
 		'!cypress/**', // exclude Cypress tests
@@ -38,8 +36,6 @@ module.exports = function( grunt ) {
 		'!clean-errors.txt',
 	];
 
-	const excludeCopyFilesPro = copyFiles.slice( 0 ).concat( [ '!changelog.txt' ] );
-
 	// Project configuration
 	grunt.initConfig( {
 		pkg: grunt.file.readJSON( 'package.json' ),
@@ -58,7 +54,7 @@ module.exports = function( grunt ) {
 				],
 			},
 			folder_v2: [ 'build/**' ],
-			// Unzipped package folder only; finished ZIPs are kept
+			// Unzipped package folder from the last build; finished ZIPs are kept
 			staging: [ 'build/<%= pkg.name %>/**' ],
 		},
 
@@ -99,7 +95,7 @@ module.exports = function( grunt ) {
 				// Dotfiles are skipped by default, which keeps .claude, .opencode and lint configs out
 				files: [ {
 					expand: true,
-					src: excludeCopyFilesPro,
+					src: copyFiles,
 					dest: 'build/<%= pkg.name %>/',
 				} ],
 			},
@@ -148,7 +144,6 @@ module.exports = function( grunt ) {
 		'clean:staging',
 		'copy:pro',
 		'compress:pro',
-		'clean:staging',
 		'finish',
 	] );
 
